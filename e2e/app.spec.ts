@@ -65,6 +65,20 @@ test("a lesson moves step by step, with the buttons, the keys and on its own", a
     await expect(caption(page)).toHaveText(/^Step 1 of 6/);
 });
 
+test("the step is kept in the address: a link opens the lesson on it, and a reload stays there", async ({ page }) => {
+    await open(page, "/p/iec-104?step=4");
+    await expect(caption(page)).toHaveText(/^Step 4 of 6/);
+    await page.getByRole("button", { name: "Next step" }).click();
+    await expect(page).toHaveURL(/\/p\/iec-104\?step=5$/);
+    await page.reload();
+    await expect(caption(page)).toHaveText(/^Step 5 of 6/);
+    await page.getByRole("button", { name: "Start again" }).click();
+    await expect(page).toHaveURL(/\/p\/iec-104$/);
+    // A step that does not exist opens the nearest one
+    await open(page, "/p/iec-104?step=99");
+    await expect(caption(page)).toHaveText(/^Step 6 of 6/);
+});
+
 test("with motion, a step's frames travel one after another, and playing shows how long until the next step", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await open(page, "/p/iec-104");

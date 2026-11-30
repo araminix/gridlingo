@@ -110,6 +110,12 @@ const subscribeWide = (onChange: () => void) => {
 };
 const useWide = () => useSyncExternalStore(subscribeWide, () => wideQuery()?.matches ?? false, () => false);
 
+/** The step an address asks for (?step=3 is the third), as an index; the first when it names none. */
+function stepInAddress(steps: number) {
+    const asked = Number(new URLSearchParams(location.search).get("step"));
+    return Number.isInteger(asked) ? Math.max(0, Math.min(steps - 1, asked - 1)) : 0;
+}
+
 /** How the lesson is introduced: in the trade's words, or in plain ones. */
 type Level = "technical" | "plain";
 const isLevel = (value: unknown): value is Level => value === "technical" || value === "plain";
@@ -118,7 +124,8 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     const { t, dir } = useI18n();
     const { lesson } = loaded;
     const words = useMemo(() => wordsOf(loaded.text, loaded.english), [loaded]);
-    const [current, setCurrent] = useState(0);
+    // A link can open the lesson on a step, and a reload keeps the reader's place
+    const [current, setCurrent] = useState(() => stepInAddress(lesson.steps.length));
     // How many of the step's frames have gone out so far, less one
     const [cue, setCue] = useState(0);
     const [chosen, setChosen] = useState<string | undefined>(undefined);
@@ -144,6 +151,12 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
             setCurrent(next);
             setCue(0);
             setChosen(undefined);
+            // The step is kept in the address (the first one needs none), without a new entry in the history: Back
+            // leaves the lesson, it does not walk its steps backwards
+            const address = new URL(location.href);
+            if (next) address.searchParams.set("step", String(next + 1));
+            else address.searchParams.delete("step");
+            history.replaceState(history.state, "", address);
             if (next === last) finish(meta.id);
         },
         [last, meta.id],
