@@ -168,6 +168,23 @@ test("a frame's bytes are copied as hex", async ({ page, context, isMobile }) =>
     await expect(page.getByRole("button", { name: "Copy hex" })).toHaveCount(0);
 });
 
+test("test yourself: the bytes' names are hidden until picked", async ({ page }) => {
+    await open(page, "/p/iec-104?step=2");
+    const panel = page.getByTestId("frame");
+    await expect(panel.getByText("Start", { exact: true }).first()).toBeVisible();
+    await panel.getByRole("button", { name: "Test yourself" }).click();
+    await expect(panel).toContainText("0 of 3 shown");
+    await expect(panel.getByText("Start", { exact: true })).toHaveCount(0);
+    await panel.locator("ol li button").first().click();
+    await expect(panel).toContainText("1 of 3 shown");
+    await expect(panel.getByText("Start", { exact: true }).first()).toBeVisible();
+    // It stays on for the next frame, hidden again
+    await page.getByRole("button", { name: "Next step" }).click();
+    await expect(panel).toContainText(/0 of \d+ shown/);
+    await panel.getByRole("button", { name: "Test yourself" }).click();
+    await expect(panel).not.toContainText("shown.");
+});
+
 test("a beginner finds plain words, and what an abbreviation means", async ({ page }) => {
     await open(page, "/p/iec-104");
     await page.getByRole("button", { name: "RTU", exact: true }).first().click();

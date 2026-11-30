@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Binary, CircleCheck, Columns3, Lightbulb, ListTree } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, CircleCheck, Columns3, GraduationCap, Lightbulb, ListTree } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -21,6 +21,7 @@ import { PilotDuty } from "@/playground/PilotDuty";
 import { SampleFile } from "@/playground/SampleFile";
 import { SclExplorer } from "@/playground/SclExplorer";
 import { finish, remember, useDone } from "@/progress";
+import { cn } from "@/lib/utils";
 import { Link } from "@/router";
 import { usePersisted } from "@/settings";
 import { ByteInspector, CopyHex, frameSize } from "@/viz/ByteInspector";
@@ -140,6 +141,8 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     const [chosen, setChosen] = useState<string | undefined>(undefined);
     const [playing, setPlaying] = useState(false);
     const [navOpen, setNavOpen] = useState(false);
+    // "Test yourself": the bytes' names are hidden until picked; it stays on from frame to frame
+    const [quiz, setQuiz] = useState(false);
     const [level, setLevel] = usePersisted<Level>("gridlingo.level", "technical", isLevel);
     // The view the reader chose is kept for the next lesson; one without a single-line diagram shows the site instead
     const [chosenView, setView] = usePersisted<View>("gridlingo.view", "site", isView);
@@ -381,11 +384,23 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                             <div className="flex flex-wrap items-center gap-2">
                                 {frameSize(selected) > 0 && <span className="font-mono text-xs text-muted-foreground">{t("frames.bytes", { count: frameSize(selected) })}</span>}
                                 <CopyHex key={selected.id} frame={selected} />
+                                {!!selected.fields?.length && (
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        aria-pressed={quiz}
+                                        onClick={() => setQuiz(!quiz)}
+                                        className={cn("h-7 gap-1.5 px-2 text-xs", quiz && "border-gold bg-gold-soft text-gold-foreground hover:bg-gold-soft hover:text-gold-foreground")}
+                                    >
+                                        <GraduationCap aria-hidden="true" />
+                                        {t("bytes.quiz")}
+                                    </Button>
+                                )}
                             </div>
                         }
                     >
                         <div className="p-3">
-                            <ByteInspector key={selected.id} frame={selected} words={words} />
+                            <ByteInspector key={`${selected.id} ${quiz}`} frame={selected} words={words} quiz={quiz} />
                         </div>
                     </Section>
                 )}

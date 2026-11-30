@@ -54,14 +54,21 @@ export function CopyHex({ frame }: { frame: Frame }) {
 
 /**
  * The bytes of a frame, coloured by what they carry, and what each run means. Hovering a run lights its meaning; a tap,
- * a click or the keyboard keeps it lit (a touch screen has no hover), until it is picked again.
+ * a click or the keyboard keeps it lit (a touch screen has no hover), until it is picked again. With `quiz`, the names
+ * and meanings are hidden until the reader picks a run: guess first, then check. The colours stay, as a hint.
  */
-export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) {
+export function ByteInspector({ frame, words, quiz = false }: { frame: Frame; words: Words; quiz?: boolean }) {
     const { t } = useI18n();
     const [hovered, setHovered] = useState<number | null>(null);
     const [pinned, setPinned] = useState<number | null>(null);
     const lit = hovered ?? pinned;
-    const pin = (i: number) => setPinned(pinned === i ? null : i);
+    const [shown, setShown] = useState<ReadonlySet<number>>(new Set());
+    const known = (i: number) => !quiz || shown.has(i);
+    const pin = (i: number) => {
+        // The first pick of a hidden run shows it, and keeps it lit
+        if (!known(i)) return (setShown(new Set([...shown, i])), setPinned(i));
+        setPinned(pinned === i ? null : i);
+    };
     const fields = frame.fields ?? [];
 
     if (!fields.length) {
@@ -87,6 +94,11 @@ export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) 
                     <Rich text={note} />
                 </p>
             )}
+            {quiz && (
+                <p className="text-sm font-medium text-gold-foreground" aria-live="polite">
+                    {t("bytes.quizHint", { shown: shown.size, total: fields.length })}
+                </p>
+            )}
             <ol dir="ltr" className="flex flex-wrap gap-1.5" aria-label={t("bytes.title")}>
                 {fields.map(([hex, role, key], i) => (
                     <li key={i} className="flex">
@@ -100,9 +112,16 @@ export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) 
                             style={{ background: roleColor(role) }}
                         >
                             <span className="font-mono text-[15px] font-semibold tracking-wide whitespace-pre-wrap">{hex}</span>
-                            <span dir="auto" className="text-[11px] text-foreground/75">
-                                {words.field(key).name}
-                            </span>
+                            {known(i) ? (
+                                <span dir="auto" className="text-[11px] text-foreground/75">
+                                    {words.field(key).name}
+                                </span>
+                            ) : (
+                                // A blank the width of a short name: the real one would give its length away
+                                <span className="h-[1.1em] w-12 rounded-sm bg-foreground/15 text-[11px]">
+                                    <span className="sr-only">{t("bytes.hidden")}</span>
+                                </span>
+                            )}
                         </button>
                     </li>
                 ))}
@@ -119,6 +138,7 @@ export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) 
                 {fields.map(([hex, role, key], i) => (
                     <div
                         key={i}
+                        hidden={!known(i)}
                         // Not when the click was on a glossary term in the text, or inside the note it opened
                         onClick={(event) => (event.target as HTMLElement).closest("button, [role=dialog]") || pin(i)}
                         onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(i)}
