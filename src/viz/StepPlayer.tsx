@@ -70,11 +70,46 @@ export function StepCaption({ steps, current, wire, words }: { steps: readonly S
     );
 }
 
-/** The buttons to move through the lesson: back, play or pause, next, and back to the start. */
-export function StepControls({ current, last, playing, onGo, onPlay }: { current: number; last: number; playing: boolean; onGo: (index: number) => void; onPlay: () => void }) {
+/** The buttons to move through the lesson: how fast it plays, back, play or pause, next, and back to the start. */
+export function StepControls({
+    current,
+    last,
+    playing,
+    onGo,
+    onPlay,
+    speeds,
+    speed,
+    onSpeed,
+}: {
+    current: number;
+    last: number;
+    playing: boolean;
+    onGo: (index: number) => void;
+    onPlay: () => void;
+    speeds: readonly number[];
+    speed: number;
+    onSpeed: (speed: number) => void;
+}) {
     const { t } = useI18n();
     return (
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
+            {/* Written as on every player (0.5×), in Latin digits and left to right in each language */}
+            <div role="group" aria-label={t("player.speed")} dir="ltr" className="flex h-10 overflow-hidden rounded-md border max-sm:order-last">
+                {speeds.map((item) => (
+                    <button
+                        key={item}
+                        type="button"
+                        aria-pressed={item === speed}
+                        onClick={() => onSpeed(item)}
+                        className={cn(
+                            "px-2 font-mono text-xs outline-none focus-visible:bg-accent focus-visible:underline [&:not(:first-child)]:border-s",
+                            item === speed ? "bg-accent font-bold text-accent-foreground" : "bg-card text-muted-foreground hover:bg-muted",
+                        )}
+                    >
+                        <bdi dir="ltr">{item}×</bdi>
+                    </button>
+                ))}
+            </div>
             <Button variant="outline" size="icon" className="size-10" onClick={() => onGo(current - 1)} disabled={current === 0} aria-label={t("player.back")}>
                 <ChevronLeft className="rtl:rotate-180" />
             </Button>

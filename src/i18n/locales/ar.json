@@ -96,6 +96,7 @@
     "player.play": "تشغيل",
     "player.pause": "إيقاف مؤقت",
     "player.reset": "البدء من جديد",
+    "player.speed": "السرعة",
     "frames.title": "الإطارات",
     "frames.hint": "كل الرسائل المرسلة حتى الآن، بالترتيب. اختر واحدة لترى ما بداخلها.",
     "frames.no": "رقم",

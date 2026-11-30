@@ -75,6 +75,19 @@ test("a lesson moves step by step, with the buttons, the keys and on its own", a
     await expect(caption(page)).toHaveText(/^Step 1 of 6/);
 });
 
+test("the player's speed is the reader's choice, and is kept", async ({ page }) => {
+    await page.clock.install();
+    await open(page, "/p/iec-104");
+    await page.getByRole("group", { name: "Speed" }).getByRole("button", { name: "2×" }).click();
+    await page.getByRole("button", { name: "Play" }).click();
+    // Twice as fast: a step every 1.3 s instead of 2.6 s
+    await page.clock.runFor(1400);
+    await expect(caption(page)).toHaveText(/^Step 2 of 6/);
+    await page.getByRole("button", { name: "Pause" }).click();
+    await page.goto("/p/mqtt");
+    await expect(page.getByRole("group", { name: "Speed" }).getByRole("button", { name: "2×" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("the step is kept in the address: a link opens the lesson on it, and a reload stays there", async ({ page }) => {
     await open(page, "/p/iec-104?step=4");
     await expect(caption(page)).toHaveText(/^Step 4 of 6/);

@@ -96,6 +96,7 @@
     "player.play": "Abspielen",
     "player.pause": "Pause",
     "player.reset": "Von vorn",
+    "player.speed": "Tempo",
     "frames.title": "Telegramme",
     "frames.hint": "Jede bisher gesendete Nachricht, der Reihe nach. Wähle eine aus, um zu sehen, was darin steckt.",
     "frames.no": "Nr.",

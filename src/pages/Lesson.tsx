@@ -120,6 +120,11 @@ function stepInAddress(steps: number) {
 type Level = "technical" | "plain";
 const isLevel = (value: unknown): value is Level => value === "technical" || value === "plain";
 
+/** How fast a lesson plays: half speed gives twice the time to read, double is for a second look. */
+const SPEEDS = [0.5, 1, 2] as const;
+type Speed = (typeof SPEEDS)[number];
+const isSpeed = (value: unknown): value is Speed => SPEEDS.includes(value as Speed);
+
 /** How the scenario is drawn: the site, the sequence, or (where a lesson has one) the single-line diagram. */
 type View = "site" | "sequence" | "singleLine";
 const isView = (value: unknown): value is View => value === "site" || value === "sequence" || value === "singleLine";
@@ -139,6 +144,9 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     // The view the reader chose is kept for the next lesson; one without a single-line diagram shows the site instead
     const [chosenView, setView] = usePersisted<View>("gridlingo.view", "site", isView);
     const view = chosenView === "singleLine" && !lesson.singleLine ? "site" : chosenView;
+    // Every wait of the player and the frames' travel are divided by the speed the reader chose
+    const [speed, setSpeed] = usePersisted<Speed>("gridlingo.speed", 1, isSpeed);
+    const [travelMs, frameMs, readMs, everyMs] = [TRAVEL_MS / speed, FRAME_MS / speed, READ_MS / speed, PLAY_EVERY_MS / speed];
     const wide = useWide();
     const reduced = useReducedMotion();
     useSetPageTitle(meta.name, meta.group);
@@ -178,25 +186,25 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     // The next frame of the step goes out once the one before has arrived
     useEffect(() => {
         if (reduced || sent >= stepAll.length) return;
-        const timer = setTimeout(() => setCue(sent), FRAME_MS);
+        const timer = setTimeout(() => setCue(sent), frameMs);
         return () => clearTimeout(timer);
-    }, [reduced, sent, stepAll.length]);
+    }, [reduced, sent, stepAll.length, frameMs]);
 
     // Playing moves on once the step's last frame has arrived and there was time to read it; it stops after the last step
     useEffect(() => {
         if (!playing || sent < stepAll.length) return;
         if (current >= last) {
-            const timer = setTimeout(() => setPlaying(false), reduced ? 0 : TRAVEL_MS);
+            const timer = setTimeout(() => setPlaying(false), reduced ? 0 : travelMs);
             return () => clearTimeout(timer);
         }
-        const timer = setTimeout(() => go(current + 1), reduced ? PLAY_EVERY_MS : TRAVEL_MS + READ_MS);
+        const timer = setTimeout(() => go(current + 1), reduced ? everyMs : travelMs + readMs);
         return () => clearTimeout(timer);
-    }, [playing, sent, stepAll.length, current, last, go, reduced]);
+    }, [playing, sent, stepAll.length, current, last, go, reduced, travelMs, readMs, everyMs]);
 
     // While playing, the current step's button fills up until the next step: how far it is, and how long is left
-    const stepMs = reduced ? PLAY_EVERY_MS : (stepAll.length - 1) * FRAME_MS + TRAVEL_MS + (current >= last ? 0 : READ_MS);
-    const doneMs = reduced ? 0 : (sent - 1) * FRAME_MS;
-    const progress = playing ? { key: `${current}`, from: doneMs / stepMs, ms: stepMs - doneMs } : undefined;
+    const stepMs = reduced ? everyMs : (stepAll.length - 1) * frameMs + travelMs + (current >= last ? 0 : readMs);
+    const doneMs = reduced ? 0 : (sent - 1) * frameMs;
+    const progress = playing ? { key: `${current} ${speed}`, from: doneMs / stepMs, ms: stepMs - doneMs } : undefined;
 
     const togglePlay = useCallback(() => {
         if (playing) return setPlaying(false);
@@ -327,7 +335,7 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                             </TabsList>
                             <div className="flex items-center gap-3">
                                 <span className="text-xs text-muted-foreground max-lg:hidden">{t("player.keys")}</span>
-                                <StepControls current={current} last={last} playing={playing} onGo={(index) => (setPlaying(false), go(index))} onPlay={togglePlay} />
+                                <StepControls current={current} last={last} playing={playing} onGo={(index) => (setPlaying(false), go(index))} onPlay={togglePlay} speeds={SPEEDS} speed={speed} onSpeed={(value) => isSpeed(value) && setSpeed(value)} />
                             </div>
                         </div>
                         <div className="border-b px-3 py-2">
@@ -340,7 +348,7 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                         <TabsContent value="site" className="bg-[var(--viz-ground)]">
                             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("view.site")}>
                                 <div className="min-w-[520px] px-2 pt-2">
-                                    <SiteScene scene={lesson.scene} frame={selected} words={words} />
+                                    <SiteScene scene={lesson.scene} frame={selected} words={words} travelMs={travelMs} />
                                 </div>
                             </div>
                         </TabsContent>

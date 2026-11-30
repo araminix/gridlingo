@@ -96,6 +96,7 @@
     "player.play": "Play",
     "player.pause": "Pause",
     "player.reset": "Start again",
+    "player.speed": "Speed",
     "frames.title": "Frames",
     "frames.hint": "Every message sent so far, in order. Pick one to see what is inside.",
     "frames.no": "No.",

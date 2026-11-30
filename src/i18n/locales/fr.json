@@ -96,6 +96,7 @@
     "player.play": "Lecture",
     "player.pause": "Pause",
     "player.reset": "Recommencer",
+    "player.speed": "Vitesse",
     "frames.title": "Trames",
     "frames.hint": "Tous les messages envoyés jusqu'ici, dans l'ordre. Choisissez-en un pour voir ce qu'il contient.",
     "frames.no": "N°",

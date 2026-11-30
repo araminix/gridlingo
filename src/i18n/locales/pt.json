@@ -96,6 +96,7 @@
     "player.play": "Reproduzir",
     "player.pause": "Pausar",
     "player.reset": "Recomeçar",
+    "player.speed": "Velocidade",
     "frames.title": "Quadros",
     "frames.hint": "Todas as mensagens enviadas até agora, em ordem. Escolha uma para ver o que há dentro.",
     "frames.no": "Nº",

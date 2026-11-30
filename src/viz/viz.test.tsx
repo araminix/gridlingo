@@ -89,7 +89,7 @@ describe("the step player", () => {
         const onGo = vi.fn();
         inEnglish(
             <>
-                <StepControls current={0} last={5} playing={false} onGo={onGo} onPlay={() => {}} />
+                <StepControls current={0} last={5} playing={false} onGo={onGo} onPlay={() => {}} speeds={[0.5, 1, 2]} speed={1} onSpeed={() => {}} />
                 <StepCaption steps={iec104.steps} current={0} wire="SYN · SYN-ACK · ACK" words={words104} />
             </>,
         );

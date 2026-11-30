@@ -96,6 +96,7 @@
     "player.play": "재생",
     "player.pause": "일시 정지",
     "player.reset": "처음부터",
+    "player.speed": "속도",
     "frames.title": "프레임",
     "frames.hint": "지금까지 보낸 메시지를 순서대로 모았어요. 하나를 고르면 안에 든 내용을 볼 수 있어요.",
     "frames.no": "번호",

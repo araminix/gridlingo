@@ -96,6 +96,7 @@
     "player.play": "चलाएँ",
     "player.pause": "रोकें",
     "player.reset": "फिर से शुरू करें",
+    "player.speed": "गति",
     "frames.title": "फ़्रेम",
     "frames.hint": "अब तक भेजे गए सारे मैसेज, क्रम से। अंदर क्या है, यह देखने के लिए कोई एक चुनें।",
     "frames.no": "क्र.",

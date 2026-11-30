@@ -96,6 +96,7 @@
     "player.play": "再生",
     "player.pause": "一時停止",
     "player.reset": "最初から",
+    "player.speed": "速度",
     "frames.title": "フレーム",
     "frames.hint": "これまでに送られたメッセージを順に並べています。1つ選ぶと、中身を見られます。",
     "frames.no": "No.",

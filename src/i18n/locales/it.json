@@ -96,6 +96,7 @@
     "player.play": "Avvia",
     "player.pause": "Pausa",
     "player.reset": "Ricomincia",
+    "player.speed": "Velocità",
     "frames.title": "Frame",
     "frames.hint": "Tutti i messaggi inviati finora, in ordine. Scegline uno per vedere cosa contiene.",
     "frames.no": "N.",

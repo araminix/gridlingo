@@ -96,6 +96,7 @@
     "player.play": "Oynat",
     "player.pause": "Duraklat",
     "player.reset": "Baştan başlat",
+    "player.speed": "Hız",
     "frames.title": "Çerçeveler",
     "frames.hint": "Şimdiye kadar gönderilen her mesaj, sırasıyla. İçinde ne olduğunu görmek için birini seçin.",
     "frames.no": "No.",

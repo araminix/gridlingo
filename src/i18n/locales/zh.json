@@ -96,6 +96,7 @@
     "player.play": "播放",
     "player.pause": "暂停",
     "player.reset": "重新开始",
+    "player.speed": "速度",
     "frames.title": "报文",
     "frames.hint": "到目前为止发出的所有报文，按先后排列。选一条，看看里面有什么。",
     "frames.no": "序号",

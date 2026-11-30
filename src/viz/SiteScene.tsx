@@ -50,7 +50,7 @@ function along(points: readonly Point[], k: number): Point {
  * A frame on its way: it glides along its route once, its kind written above it, then waits at the receiver. It is moved
  * frame by frame from script, so it starts when it appears (an SVG animation would count from when the picture appeared).
  */
-function Token({ route, points, kind }: { route: string; points: readonly Point[]; kind: string }) {
+function Token({ route, points, kind, travelMs }: { route: string; points: readonly Point[]; kind: string; travelMs: number }) {
     const body = useRef<SVGGElement>(null);
     const tag = useRef<SVGGElement>(null);
     useEffect(() => {
@@ -59,7 +59,7 @@ function Token({ route, points, kind }: { route: string; points: readonly Point[
         let start: number | undefined;
         const tick = (now: number) => {
             start ??= now;
-            const k = Math.min(1, (now - start) / TRAVEL_MS);
+            const k = Math.min(1, (now - start) / travelMs);
             const [x, y] = along(points, ease(k));
             body.current?.setAttribute("transform", `translate(${round(x)} ${round(y)})`);
             if (k < 1) id = requestAnimationFrame(tick);
@@ -67,6 +67,8 @@ function Token({ route, points, kind }: { route: string; points: readonly Point[
         };
         id = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(id);
+        // A change of speed applies from the next frame on: the one on its way keeps its pace
+        // oxlint-disable-next-line react-hooks/exhaustive-deps
     }, [points]);
     const [x, y] = points[0]!;
     const width = kind.length * 6.4 + 12;
@@ -115,7 +117,7 @@ const PLATE = 12;
  * The site: devices on an isometric ground, the cables between them, and the frame on its way. With `plate`, the ground
  * is a slab floating over the page (the home page), not a grid running to the picture's edges.
  */
-export function SiteScene({ scene, frame, words, plate = false }: { scene: Scene; frame: Frame | undefined; words: Pick<Words, "device">; plate?: boolean }) {
+export function SiteScene({ scene, frame, words, plate = false, travelMs = TRAVEL_MS }: { scene: Scene; frame: Frame | undefined; words: Pick<Words, "device">; plate?: boolean; travelMs?: number }) {
     const reduced = useReducedMotion();
     const place = useMemo(() => new Map(scene.devices.map((device) => [device.id, [device.at[0] * GRID, device.at[1] * GRID] as const])), [scene]);
 
@@ -227,7 +229,7 @@ export function SiteScene({ scene, frame, words, plate = false }: { scene: Scene
             {frame &&
                 !reduced &&
                 travels.map((travel) => (
-                    <path key={`${frame.id}${travel.ids.join()}`} d={travel.d} className="lane-run" style={{ animationDuration: `${TRAVEL_MS}ms` }} fill="none" stroke="var(--viz-ground)" strokeWidth={1.6} strokeDasharray="4 10" strokeLinecap="round" />
+                    <path key={`${frame.id}${travel.ids.join()}`} d={travel.d} className="lane-run" style={{ animationDuration: `${travelMs}ms` }} fill="none" stroke="var(--viz-ground)" strokeWidth={1.6} strokeDasharray="4 10" strokeLinecap="round" />
                 ))}
             <g fill="var(--viz-shade)" filter={`url(#${soft})`}>
                 {shadows.map((shadow) => (
@@ -281,7 +283,7 @@ export function SiteScene({ scene, frame, words, plate = false }: { scene: Scene
                     reduced ? (
                         <circle key={`${frame.id}${travel.ids.join()}`} cx={round(travel.end[0])} cy={round(travel.end[1])} r={6.5} fill="var(--viz-token)" stroke="var(--viz-ground)" strokeWidth={2} />
                     ) : (
-                        <Token key={`${frame.id}${travel.ids.join()}`} route={travel.d} points={travel.points} kind={frame.kind} />
+                        <Token key={`${frame.id}${travel.ids.join()}`} route={travel.d} points={travel.points} kind={frame.kind} travelMs={travelMs} />
                     ),
                 )}
         </svg>
