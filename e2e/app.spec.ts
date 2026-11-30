@@ -45,6 +45,33 @@ test("search finds a protocol by its port", async ({ page }) => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("IEC 60870-5-104");
 });
 
+test("search lists only what holds the words typed, and finds glossary terms", async ({ page }) => {
+    await open(page, "/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill("2404");
+    await expect(dialog.getByRole("option")).toHaveCount(1);
+    await dialog.getByRole("combobox").fill("asdu");
+    await expect(dialog.getByRole("option").first()).toContainText("Application service data unit");
+    await dialog.getByRole("option").first().click();
+    await expect(page).toHaveURL(/\/glossary\?q=ASDU$/);
+    await expect(page.getByTestId("terms").locator("dt")).toHaveCount(1);
+    await expect(page.getByTestId("terms")).toContainText("Used in");
+});
+
+test("the glossary lists every term, filters them, and leads to the lessons that use one", async ({ page }) => {
+    await open(page, "/");
+    await page.getByRole("banner").getByRole("link", { name: "Glossary" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Glossary" })).toBeVisible();
+    const terms = page.getByTestId("terms").locator("dt");
+    expect(await terms.count()).toBeGreaterThan(400);
+    await page.getByRole("searchbox", { name: "Filter the terms" }).fill("remote terminal");
+    await expect(terms).toHaveCount(1);
+    await expect(terms).toContainText("RTU");
+    await page.getByTestId("terms").getByRole("link").first().click();
+    await expect(caption(page)).toHaveText(/^Step 1 of/);
+});
+
 test("a lesson moves step by step, with the buttons, the keys and on its own", async ({ page, isMobile }) => {
     await page.clock.install();
     await open(page, "/p/iec-104");

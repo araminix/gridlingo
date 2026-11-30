@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src e2e",
     "test": "vitest run",
+    "index": "UPDATE_INDEX=1 vitest run src/search/index.test.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

@@ -23,5 +23,8 @@ export function preload(path: string) {
         loadGlossary(lang).catch(quiet);
     } else if (path.split("?")[0] === "/compare") {
         import("@/pages/Compare").catch(quiet);
+    } else if (path.split("?")[0] === "/glossary" && isLanguage(lang)) {
+        import("@/pages/Glossary").catch(quiet);
+        loadGlossary(lang).catch(quiet);
     }
 }

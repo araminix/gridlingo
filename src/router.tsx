@@ -22,6 +22,9 @@ export const currentPath = () => {
 
 export const usePath = () => useSyncExternalStore(subscribe, currentPath, () => "/");
 
+/** The address's query ("?q=ASDU"), for pages that keep a choice there; it follows navigate() and Back. */
+export const useSearch = () => useSyncExternalStore(subscribe, () => location.search, () => "");
+
 export const hrefOf = (path: string) => `${BASE}${path === "/" ? "/" : path}`;
 
 export function navigate(path: string) {

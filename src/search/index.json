@@ -1,0 +1,1846 @@
+{
+ "terms": {
+  "6LoWPAN": [
+   "g3-plc"
+  ],
+  "7E1": [
+   "iec-62056-21"
+  ],
+  "8E1": [
+   "iec-101",
+   "modbus-rtu",
+   "m-bus"
+  ],
+  "8N1": [
+   "iec-101",
+   "modbus-rtu",
+   "iec-62056-21",
+   "ansi-c12"
+  ],
+  "A-XDR": [
+   "dlms-cosem"
+  ],
+  "AARE": [
+   "dlms-cosem"
+  ],
+  "AARQ": [
+   "dlms-cosem"
+  ],
+  "ABCD": [
+   "iec-61850-mms",
+   "c37-118",
+   "modbus-rtu",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "profinet",
+   "hart",
+   "dlms-cosem",
+   "bacnet"
+  ],
+  "ABP": [
+   "lorawan"
+  ],
+  "AC": [
+   "modbus-rtu",
+   "sunspec",
+   "iec-61850-7-420",
+   "ocpp",
+   "iec-61851",
+   "ocpi",
+   "sparkplug-b"
+  ],
+  "ACD": [
+   "iec-103",
+   "iec-101"
+  ],
+  "ACK": [
+   "iec-103",
+   "iec-101",
+   "hart",
+   "iec-62056-21",
+   "m-bus",
+   "ansi-c12",
+   "opc-ua"
+  ],
+  "ACSE": [
+   "iec-61850-mms",
+   "iccp",
+   "iec-61850-7-420",
+   "dlms-cosem",
+   "ansi-c12"
+  ],
+  "ADR": [
+   "lorawan"
+  ],
+  "AE": [
+   "iccp"
+  ],
+  "AES": [
+   "m-bus",
+   "g3-plc",
+   "matter",
+   "iec-62351",
+   "dnp3-sa",
+   "snmp"
+  ],
+  "AES-128": [
+   "ieee-2030-5",
+   "m-bus",
+   "ansi-c12",
+   "g3-plc",
+   "zigbee-se",
+   "lorawan"
+  ],
+  "AES-128-GCM": [
+   "iec-62351",
+   "modbus-security"
+  ],
+  "AES-CMAC": [
+   "lorawan"
+  ],
+  "AES-GCM-128": [
+   "dlms-cosem"
+  ],
+  "AHU": [
+   "bacnet"
+  ],
+  "AI": [
+   "dnp3"
+  ],
+  "AMI": [
+   "zigbee-se"
+  ],
+  "ANSI": [
+   "ansi-c12"
+  ],
+  "AP": [
+   "iccp",
+   "ansi-c12"
+  ],
+  "APC": [
+   "iec-61850-7-420"
+  ],
+  "APDU": [
+   "bacnet"
+  ],
+  "API": [
+   "ocpi"
+  ],
+  "APN": [
+   "dlms-cosem"
+  ],
+  "APPID": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr"
+  ],
+  "APS": [
+   "zigbee-se"
+  ],
+  "AR": [
+   "profinet"
+  ],
+  "ASCII": [
+   "iec-103",
+   "ntp",
+   "sunspec",
+   "profinet",
+   "iec-62056-21",
+   "opc-ua"
+  ],
+  "ASDU": [
+   "iec-61850-sv",
+   "iec-103",
+   "iec-101"
+  ],
+  "ASHRAE": [
+   "bacnet"
+  ],
+  "ASN.1": [
+   "iec-62351",
+   "snmp"
+  ],
+  "AppKey": [
+   "lorawan"
+  ],
+  "AppSKey": [
+   "lorawan"
+  ],
+  "BACK": [
+   "hart"
+  ],
+  "BACnet/IP": [
+   "bacnet"
+  ],
+  "BACnet/SC": [
+   "bacnet"
+  ],
+  "BBMD": [
+   "bacnet"
+  ],
+  "BCC": [
+   "iec-62056-21"
+  ],
+  "BCD": [
+   "irig-b",
+   "m-bus"
+  ],
+  "BER": [
+   "dlms-cosem",
+   "snmp"
+  ],
+  "BI": [
+   "dnp3"
+  ],
+  "BLE": [
+   "matter"
+  ],
+  "BMS": [
+   "canopen",
+   "openadr",
+   "bacnet"
+  ],
+  "BVLC": [
+   "bacnet"
+  ],
+  "Base64": [
+   "ocpi"
+  ],
+  "Basic256Sha256": [
+   "opc-ua"
+  ],
+  "C-field": [
+   "m-bus"
+  ],
+  "CA": [
+   "mqtt",
+   "iec-62351",
+   "modbus-security"
+  ],
+  "CALL": [
+   "ocpp"
+  ],
+  "CALLERROR": [
+   "ocpp"
+  ],
+  "CALLRESULT": [
+   "ocpp"
+  ],
+  "CAN": [
+   "canopen"
+  ],
+  "CASE": [
+   "matter"
+  ],
+  "CBC": [
+   "m-bus"
+  ],
+  "CBKE": [
+   "zigbee-se"
+  ],
+  "CCITT": [
+   "c37-118",
+   "ansi-c12"
+  ],
+  "CCM": [
+   "ieee-2030-5",
+   "zigbee-se",
+   "matter"
+  ],
+  "CCS": [
+   "iec-61851"
+  ],
+  "CDAB": [
+   "modbus-tcp"
+  ],
+  "CDR": [
+   "ocpi"
+  ],
+  "CENELEC": [
+   "g3-plc"
+  ],
+  "CF": [
+   "iec-61850-mms",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "profinet"
+  ],
+  "CFG-1": [
+   "c37-118"
+  ],
+  "CFG-2": [
+   "c37-118"
+  ],
+  "CGM": [
+   "cim-cgmes"
+  ],
+  "CGMES": [
+   "cim-cgmes"
+  ],
+  "CHK": [
+   "c37-118"
+  ],
+  "CI": [
+   "m-bus"
+  ],
+  "CIM": [
+   "cim-cgmes"
+  ],
+  "CN": [
+   "iec-62351"
+  ],
+  "COB-ID": [
+   "canopen"
+  ],
+  "CON": [
+   "dnp3"
+  ],
+  "CONNACK": [
+   "mqtt"
+  ],
+  "CONNECT": [
+   "mqtt",
+   "sparkplug-b"
+  ],
+  "COT": [
+   "iec-103"
+  ],
+  "COTP": [
+   "iec-61850-mms",
+   "iccp",
+   "iec-61850-7-420",
+   "iec-61400-25"
+  ],
+  "COV": [
+   "bacnet"
+  ],
+  "CP": [
+   "iec-61851"
+  ],
+  "CP32Time2a": [
+   "iec-103"
+  ],
+  "CP56Time2a": [
+   "iec-104",
+   "iec-101"
+  ],
+  "CPO": [
+   "ocpi",
+   "oscp"
+  ],
+  "CR": [
+   "iec-62056-21"
+  ],
+  "CRC": [
+   "dnp3",
+   "c37-118",
+   "modbus-rtu",
+   "canopen",
+   "m-bus",
+   "ansi-c12",
+   "g3-plc"
+  ],
+  "CRL": [
+   "iec-62351"
+  ],
+  "CROB": [
+   "dnp3-sa"
+  ],
+  "CS": [
+   "iec-103",
+   "ocpp"
+  ],
+  "CSA": [
+   "matter"
+  ],
+  "CSMS": [
+   "ocpp",
+   "iso-15118"
+  ],
+  "CSQ": [
+   "dnp3-sa"
+  ],
+  "CT": [
+   "iec-61850-sv"
+  ],
+  "CiA": [],
+  "ComplexACK": [
+   "bacnet"
+  ],
+  "DAC": [
+   "matter"
+  ],
+  "DAN": [
+   "prp-hsr"
+  ],
+  "DBIRTH": [
+   "sparkplug-b"
+  ],
+  "DC": [
+   "irig-b",
+   "iso-15118",
+   "iec-61851"
+  ],
+  "DCBA": [
+   "iec-104",
+   "m-bus",
+   "zigbee-se",
+   "opc-ua",
+   "matter"
+  ],
+  "DCMD": [
+   "sparkplug-b"
+  ],
+  "DCP": [
+   "profinet"
+  ],
+  "DDATA": [
+   "sparkplug-b"
+  ],
+  "DDEATH": [
+   "sparkplug-b"
+  ],
+  "DER": [
+   "iec-61850-7-420",
+   "ieee-2030-5",
+   "iec-62351"
+  ],
+  "DERControl": [
+   "ieee-2030-5"
+  ],
+  "DFC": [
+   "iec-103",
+   "iec-101"
+  ],
+  "DFREQ": [
+   "c37-118"
+  ],
+  "DIF": [
+   "m-bus"
+  ],
+  "DIFE": [
+   "m-bus"
+  ],
+  "DIN 70121": [
+   "iso-15118"
+  ],
+  "DIR": [
+   "iec-101",
+   "dnp3"
+  ],
+  "DISCONNECT": [
+   "mqtt"
+  ],
+  "DLC": [
+   "canopen"
+  ],
+  "DMZ": [
+   "iec-62443"
+  ],
+  "DNP3": [
+   "dnp3",
+   "iec-62351",
+   "dnp3-sa"
+  ],
+  "DNS-SD": [
+   "eebus",
+   "matter"
+  ],
+  "DPI": [
+   "iec-103"
+  ],
+  "DR0": [
+   "lorawan"
+  ],
+  "DSCP": [
+   "r-goose"
+  ],
+  "DSO": [
+   "iccp",
+   "eebus"
+  ],
+  "DST": [
+   "irig-b"
+  ],
+  "DTLS": [
+   "hart"
+  ],
+  "DataValue": [
+   "opc-ua"
+  ],
+  "DevAddr": [
+   "lorawan"
+  ],
+  "DevEUI": [
+   "lorawan"
+  ],
+  "DevNonce": [
+   "lorawan"
+  ],
+  "EAP-PSK": [
+   "g3-plc"
+  ],
+  "EAX'": [
+   "ansi-c12"
+  ],
+  "ECC": [
+   "zigbee-se"
+  ],
+  "ECDHE": [
+   "ieee-2030-5",
+   "iec-62351",
+   "modbus-security"
+  ],
+  "ECDSA": [
+   "ieee-2030-5",
+   "zigbee-se",
+   "iec-62351",
+   "modbus-security"
+  ],
+  "ECMQV": [
+   "zigbee-se"
+  ],
+  "EDS": [
+   "canopen"
+  ],
+  "EEBus": [
+   "eebus"
+  ],
+  "EMCY": [
+   "canopen"
+  ],
+  "EMIX": [
+   "openadr"
+  ],
+  "EMS": [
+   "cim-cgmes",
+   "canopen"
+  ],
+  "EN": [],
+  "ENTSO-E": [
+   "cim-cgmes"
+  ],
+  "EPSEM": [
+   "ansi-c12"
+  ],
+  "ESI": [
+   "zigbee-se"
+  ],
+  "ETX": [
+   "iec-62056-21"
+  ],
+  "EUI-64": [
+   "g3-plc"
+  ],
+  "EVCC": [
+   "iso-15118"
+  ],
+  "EVSE": [
+   "ocpp",
+   "iec-61851",
+   "ocpi",
+   "matter"
+  ],
+  "EXI": [
+   "iso-15118"
+  ],
+  "EndDevice": [
+   "ieee-2030-5"
+  ],
+  "EngineeringUnits": [
+   "opc-ua"
+  ],
+  "EtherType": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr",
+   "ptp",
+   "r-goose",
+   "profinet"
+  ],
+  "FC": [
+   "iec-101",
+   "modbus-rtu",
+   "sunspec"
+  ],
+  "FCB": [
+   "iec-103",
+   "iec-101",
+   "m-bus"
+  ],
+  "FCV": [
+   "iec-103",
+   "iec-101"
+  ],
+  "FCnt": [
+   "lorawan"
+  ],
+  "FCtrl": [
+   "lorawan"
+  ],
+  "FIN": [
+   "dnp3",
+   "ocpp",
+   "dnp3-sa"
+  ],
+  "FIR": [
+   "dnp3",
+   "dnp3-sa"
+  ],
+  "FOptsLen": [
+   "lorawan"
+  ],
+  "FPort": [
+   "lorawan"
+  ],
+  "FR": [
+   "iec-62443"
+  ],
+  "FRACSEC": [
+   "c37-118"
+  ],
+  "FRMPayload": [
+   "lorawan"
+  ],
+  "FSK": [
+   "hart"
+  ],
+  "FT 1.2": [
+   "iec-103",
+   "iec-101"
+  ],
+  "FUN": [
+   "iec-103"
+  ],
+  "GDOI": [
+   "r-goose"
+  ],
+  "GET": [
+   "ocpi",
+   "ieee-2030-5",
+   "dlms-cosem",
+   "g3-plc"
+  ],
+  "GI": [
+   "iec-103"
+  ],
+  "GMK": [
+   "g3-plc"
+  ],
+  "GO": [
+   "iec-61850-goose"
+  ],
+  "GOOSE": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr",
+   "r-goose",
+   "iec-62351"
+  ],
+  "GPS": [
+   "iec-61850-sv",
+   "ptp",
+   "irig-b",
+   "ntp",
+   "c37-118"
+  ],
+  "GSDML": [
+   "profinet"
+  ],
+  "GUID": [
+   "opc-ua"
+  ],
+  "GetNameList": [
+   "iec-61850-mms"
+  ],
+  "HART": [
+   "hart"
+  ],
+  "HART-IP": [
+   "hart"
+  ],
+  "HDLC": [
+   "dlms-cosem",
+   "iec-62056-21"
+  ],
+  "HEL": [
+   "opc-ua"
+  ],
+  "HLS": [
+   "dlms-cosem"
+  ],
+  "HMAC": [
+   "r-goose",
+   "dnp3-sa",
+   "snmp"
+  ],
+  "HMI": [
+   "iec-61850-goose",
+   "iec-103",
+   "opc-ua"
+  ],
+  "HSR": [
+   "prp-hsr"
+  ],
+  "HTTP": [
+   "ocpp",
+   "ocpi",
+   "ieee-2030-5",
+   "openadr",
+   "oscp"
+  ],
+  "HTTPS": [
+   "ocpi",
+   "ieee-2030-5",
+   "openadr",
+   "oscp",
+   "iec-62443"
+  ],
+  "HomePlug Green PHY": [
+   "iso-15118"
+  ],
+  "HorWdSpd": [
+   "iec-61400-25"
+  ],
+  "I-Am": [
+   "bacnet"
+  ],
+  "I-frame": [
+   "iec-104"
+  ],
+  "IA": [
+   "iec-61850-sv"
+  ],
+  "IANA": [
+   "ieee-2030-5",
+   "eebus",
+   "modbus-security"
+  ],
+  "IB": [
+   "iec-61850-sv"
+  ],
+  "IC": [
+   "iec-61850-sv"
+  ],
+  "ICC": [
+   "iccp"
+  ],
+  "IDCODE": [
+   "c37-118"
+  ],
+  "IEC": [
+   "ptp",
+   "r-goose",
+   "c37-118"
+  ],
+  "IEC 104": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "ntp",
+   "iec-104",
+   "iec-101",
+   "iec-62351"
+  ],
+  "IEC 61850": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "ptp",
+   "r-goose",
+   "iccp",
+   "c37-118",
+   "iec-61850-7-420",
+   "iec-61400-25"
+  ],
+  "IED": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "dnp3",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "iec-62351"
+  ],
+  "IEEE": [
+   "ptp",
+   "irig-b",
+   "c37-118",
+   "zigbee-se"
+  ],
+  "IEEE 754": [
+   "iec-61850-mms",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "hart"
+  ],
+  "IGM": [
+   "cim-cgmes"
+  ],
+  "IIN": [
+   "dnp3",
+   "dnp3-sa"
+  ],
+  "IKE": [
+   "r-goose"
+  ],
+  "IN": [
+   "iec-61850-sv"
+  ],
+  "INF": [
+   "iec-103"
+  ],
+  "IOA": [
+   "iec-104",
+   "iec-101"
+  ],
+  "IOCS": [
+   "profinet"
+  ],
+  "IOPS": [
+   "profinet"
+  ],
+  "IP": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr",
+   "ptp",
+   "r-goose",
+   "iec-104",
+   "modbus-tcp",
+   "profinet",
+   "iso-15118",
+   "eebus",
+   "zigbee-se",
+   "lorawan",
+   "bacnet",
+   "iec-62351"
+  ],
+  "IPsec": [
+   "r-goose",
+   "iccp"
+  ],
+  "IPv4": [
+   "r-goose"
+  ],
+  "IPv6": [
+   "iso-15118",
+   "g3-plc",
+   "matter"
+  ],
+  "IRIG": [
+   "irig-b"
+  ],
+  "IRIG-B": [
+   "iec-103",
+   "irig-b"
+  ],
+  "IRT": [
+   "profinet"
+  ],
+  "ISA": [
+   "iec-62443"
+  ],
+  "ISO": [
+   "iec-61850-mms",
+   "iccp",
+   "iec-61850-7-420",
+   "mqtt",
+   "sparkplug-b"
+  ],
+  "ISO 3166": [
+   "ocpi"
+  ],
+  "ISO 8601": [
+   "openadr",
+   "eebus",
+   "oscp"
+  ],
+  "ISO14443": [
+   "ocpp"
+  ],
+  "IT": [
+   "iec-62443"
+  ],
+  "IV": [
+   "m-bus"
+  ],
+  "InformationReport": [
+   "iec-61850-mms",
+   "iccp",
+   "iec-61850-7-420",
+   "iec-61400-25"
+  ],
+  "JSON": [
+   "ocpp",
+   "ocpi",
+   "eebus",
+   "oscp",
+   "mqtt",
+   "sparkplug-b",
+   "lorawan"
+  ],
+  "JoinAccept": [
+   "lorawan"
+  ],
+  "JoinEUI": [
+   "lorawan"
+  ],
+  "JoinNonce": [
+   "lorawan"
+  ],
+  "JoinRequest": [
+   "lorawan"
+  ],
+  "KDC": [
+   "r-goose"
+  ],
+  "LAN": [
+   "prp-hsr",
+   "r-goose",
+   "ntp",
+   "iec-104",
+   "dnp3"
+  ],
+  "LBP": [
+   "g3-plc"
+  ],
+  "LE": [
+   "iec-61850-sv"
+  ],
+  "LF": [
+   "iec-62056-21"
+  ],
+  "LFDI": [
+   "ieee-2030-5"
+  ],
+  "LLDP": [
+   "profinet"
+  ],
+  "LLN0": [
+   "iec-61850-goose"
+  ],
+  "LLS": [
+   "dlms-cosem"
+  ],
+  "LOADng": [
+   "g3-plc"
+  ],
+  "LPC": [
+   "eebus"
+  ],
+  "LoRa": [
+   "lorawan"
+  ],
+  "MAC": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr",
+   "ptp",
+   "r-goose",
+   "profinet",
+   "iso-15118",
+   "g3-plc",
+   "lorawan",
+   "dnp3-sa"
+  ],
+  "MBAP": [
+   "modbus-tcp"
+  ],
+  "MHDR": [
+   "lorawan"
+  ],
+  "MIB": [
+   "snmp"
+  ],
+  "MIC": [
+   "lorawan"
+  ],
+  "MMS": [
+   "iec-61850-mms",
+   "prp-hsr",
+   "iccp",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "opc-ua",
+   "iec-62351"
+  ],
+  "MMXU": [
+   "iec-61850-mms"
+  ],
+  "MSG": [
+   "opc-ua"
+  ],
+  "MT": [
+   "ansi-c12"
+  ],
+  "MU": [
+   "iec-61850-sv",
+   "ptp"
+  ],
+  "MV": [
+   "iec-61850-mms",
+   "g3-plc"
+  ],
+  "MX": [
+   "iec-61850-mms",
+   "iec-61400-25"
+  ],
+  "M_DP_TB_1": [
+   "iec-104",
+   "iec-101",
+   "iec-62351"
+  ],
+  "Matter": [
+   "matter"
+  ],
+  "Modbus": [
+   "iec-61850-mms",
+   "modbus-tcp",
+   "modbus-rtu",
+   "sunspec",
+   "iec-61851",
+   "sparkplug-b",
+   "modbus-security",
+   "iec-62443"
+  ],
+  "N-1": [
+   "cim-cgmes"
+  ],
+  "NBIRTH": [
+   "sparkplug-b"
+  ],
+  "NCMD": [
+   "sparkplug-b"
+  ],
+  "NDATA": [
+   "sparkplug-b"
+  ],
+  "NDEATH": [
+   "sparkplug-b"
+  ],
+  "NMS": [
+   "snmp"
+  ],
+  "NMT": [
+   "canopen"
+  ],
+  "NOC": [
+   "matter"
+  ],
+  "NPDU": [
+   "bacnet"
+  ],
+  "NTP": [
+   "ntp",
+   "openadr"
+  ],
+  "NTS": [
+   "ntp"
+  ],
+  "NULL": [
+   "openadr",
+   "bacnet",
+   "snmp"
+  ],
+  "NetID": [
+   "lorawan"
+  ],
+  "NodeId": [
+   "opc-ua"
+  ],
+  "NwkSKey": [
+   "lorawan"
+  ],
+  "OASIS": [
+   "mqtt"
+  ],
+  "OBIS": [
+   "dlms-cosem",
+   "iec-62056-21",
+   "g3-plc"
+  ],
+  "OFDM": [
+   "g3-plc"
+  ],
+  "OID": [
+   "snmp"
+  ],
+  "OPC UA": [
+   "iec-61400-25",
+   "opc-ua",
+   "iec-62443"
+  ],
+  "OPN": [
+   "opc-ua"
+  ],
+  "OSCP": [
+   "oscp"
+  ],
+  "OT": [
+   "iec-62443"
+  ],
+  "OTAA": [
+   "lorawan"
+  ],
+  "P-256": [
+   "ieee-2030-5",
+   "modbus-security"
+  ],
+  "PAN": [
+   "g3-plc"
+  ],
+  "PASE": [
+   "matter"
+  ],
+  "PATCH": [
+   "ocpi"
+  ],
+  "PCS": [
+   "canopen"
+  ],
+  "PDC": [
+   "c37-118"
+  ],
+  "PDO": [
+   "canopen"
+  ],
+  "PDU": [
+   "dlms-cosem",
+   "bacnet"
+  ],
+  "PE": [
+   "iec-61851"
+  ],
+  "PIM": [
+   "r-goose"
+  ],
+  "PINGREQ": [
+   "mqtt"
+  ],
+  "PINGRESP": [
+   "mqtt"
+  ],
+  "PKI": [
+   "ieee-2030-5"
+  ],
+  "PLC": [
+   "profinet",
+   "g3-plc",
+   "opc-ua"
+  ],
+  "PMU": [
+   "c37-118"
+  ],
+  "POST": [
+   "openadr"
+  ],
+  "PP": [
+   "iec-61851"
+  ],
+  "PPS": [
+   "c37-118"
+  ],
+  "PRM": [
+   "iec-103",
+   "iec-101",
+   "dnp3"
+  ],
+  "PROFIBUS": [
+   "profinet"
+  ],
+  "PROFINET": [
+   "profinet"
+  ],
+  "PRP": [
+   "prp-hsr"
+  ],
+  "PT100": [
+   "profinet"
+  ],
+  "PTP": [
+   "iec-61850-sv",
+   "ptp"
+  ],
+  "PUBACK": [
+   "mqtt",
+   "sparkplug-b"
+  ],
+  "PUBLISH": [
+   "mqtt",
+   "sparkplug-b"
+  ],
+  "PUT": [
+   "ocpi"
+  ],
+  "PV": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "iec-104",
+   "modbus-tcp",
+   "sunspec",
+   "eebus",
+   "matter",
+   "modbus-security"
+  ],
+  "Plug & Charge": [
+   "iso-15118"
+  ],
+  "QOI": [
+   "iec-104",
+   "iec-101"
+  ],
+  "QoS": [
+   "mqtt",
+   "sparkplug-b"
+  ],
+  "R-GOOSE": [
+   "iec-61850-goose",
+   "r-goose"
+  ],
+  "R-SV": [
+   "r-goose"
+  ],
+  "RCC": [
+   "cim-cgmes"
+  ],
+  "RDF": [
+   "cim-cgmes"
+  ],
+  "REAL": [
+   "bacnet"
+  ],
+  "REQ_UD2": [
+   "m-bus"
+  ],
+  "REST": [
+   "ocpi",
+   "oscp"
+  ],
+  "RFC": [],
+  "RFID": [
+   "ocpp",
+   "ocpi"
+  ],
+  "RLRE": [
+   "dlms-cosem"
+  ],
+  "RLRQ": [
+   "dlms-cosem"
+  ],
+  "RP": [
+   "iec-61400-25"
+  ],
+  "RP002": [
+   "lorawan"
+  ],
+  "RPC": [
+   "profinet"
+  ],
+  "RS-232": [
+   "iec-62056-21"
+  ],
+  "RS-485": [
+   "iec-103",
+   "modbus-rtu",
+   "sunspec"
+  ],
+  "RSA": [
+   "iec-62351",
+   "modbus-security"
+  ],
+  "RSP_UD": [
+   "m-bus"
+  ],
+  "RSSI": [
+   "lorawan"
+  ],
+  "RTU": [
+   "iec-103",
+   "ntp",
+   "iec-104",
+   "iec-101",
+   "dnp3",
+   "modbus-rtu",
+   "sunspec",
+   "iec-62351",
+   "dnp3-sa",
+   "iec-62443"
+  ],
+  "RX1": [
+   "lorawan"
+  ],
+  "RX2": [
+   "lorawan"
+  ],
+  "ReadProperty": [
+   "bacnet"
+  ],
+  "RotSpd": [
+   "iec-61400-25"
+  ],
+  "RptEna": [
+   "iec-61850-mms",
+   "iec-61850-7-420",
+   "iec-61400-25"
+  ],
+  "S-frame": [
+   "iec-104"
+  ],
+  "SAv5": [
+   "dnp3",
+   "dnp3-sa"
+  ],
+  "SCADA": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "ntp",
+   "iec-104",
+   "iec-101",
+   "dnp3",
+   "iccp",
+   "modbus-tcp",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "sparkplug-b",
+   "opc-ua",
+   "iec-62351",
+   "dnp3-sa",
+   "iec-62443"
+  ],
+  "SCL": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "r-goose",
+   "iec-61850-7-420",
+   "iec-61400-25"
+  ],
+  "SDO": [
+   "canopen"
+  ],
+  "SDP": [
+   "iso-15118"
+  ],
+  "SECC": [
+   "iso-15118"
+  ],
+  "SEQ": [
+   "dnp3",
+   "c37-118"
+  ],
+  "SF12": [
+   "lorawan"
+  ],
+  "SF7": [
+   "lorawan"
+  ],
+  "SFDI": [
+   "ieee-2030-5"
+  ],
+  "SHA-256": [
+   "ieee-2030-5",
+   "iec-62351",
+   "dnp3-sa",
+   "modbus-security",
+   "snmp"
+  ],
+  "SHIP": [
+   "eebus"
+  ],
+  "SIN": [
+   "iec-103"
+  ],
+  "SKI": [
+   "eebus"
+  ],
+  "SL": [
+   "iec-62443"
+  ],
+  "SL-A": [
+   "iec-62443"
+  ],
+  "SL-C": [
+   "iec-62443"
+  ],
+  "SL-T": [
+   "iec-62443"
+  ],
+  "SLAC": [
+   "iso-15118"
+  ],
+  "SMETS2": [
+   "zigbee-se"
+  ],
+  "SND_NKE": [
+   "m-bus"
+  ],
+  "SND_NR": [
+   "m-bus"
+  ],
+  "SNMP": [
+   "snmp"
+  ],
+  "SNR": [
+   "lorawan"
+  ],
+  "SNTP": [
+   "ntp"
+  ],
+  "SOC": [
+   "c37-118"
+  ],
+  "SOH": [
+   "iec-62056-21"
+  ],
+  "SP": [
+   "iec-61850-mms"
+  ],
+  "SPDU": [
+   "r-goose"
+  ],
+  "SPINE": [
+   "eebus"
+  ],
+  "ST": [
+   "iec-61850-mms",
+   "ansi-c12"
+  ],
+  "STALE": [
+   "sparkplug-b"
+  ],
+  "STARTDT": [
+   "iec-104",
+   "iec-62351"
+  ],
+  "STAT": [
+   "c37-118"
+  ],
+  "STATE": [
+   "sparkplug-b"
+  ],
+  "STP": [
+   "ansi-c12"
+  ],
+  "STX": [
+   "hart",
+   "iec-62056-21"
+  ],
+  "SUBACK": [
+   "mqtt"
+  ],
+  "SUBSCRIBE": [
+   "mqtt"
+  ],
+  "SV": [
+   "iec-61850-sv",
+   "prp-hsr",
+   "cim-cgmes"
+  ],
+  "SignAndEncrypt": [
+   "opc-ua"
+  ],
+  "SimpleACK": [
+   "bacnet"
+  ],
+  "SubscribeCOV": [
+   "bacnet"
+  ],
+  "TAI": [
+   "ptp"
+  ],
+  "TC": [
+   "ptp"
+  ],
+  "TCP": [
+   "iec-61850-mms",
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "iec-104",
+   "iec-101",
+   "dnp3",
+   "iccp",
+   "c37-118",
+   "modbus-tcp",
+   "sunspec",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "profinet",
+   "hart",
+   "iso-15118",
+   "dlms-cosem",
+   "ansi-c12",
+   "g3-plc",
+   "mqtt",
+   "sparkplug-b",
+   "opc-ua",
+   "iec-62351",
+   "dnp3-sa",
+   "modbus-security",
+   "iec-62443"
+  ],
+  "TLS": [
+   "iec-61850-mms",
+   "ntp",
+   "iec-104",
+   "dnp3",
+   "iccp",
+   "modbus-tcp",
+   "iec-61850-7-420",
+   "iec-61400-25",
+   "hart",
+   "ocpp",
+   "iso-15118",
+   "ocpi",
+   "ieee-2030-5",
+   "openadr",
+   "eebus",
+   "oscp",
+   "mqtt",
+   "sparkplug-b",
+   "bacnet",
+   "iec-62351",
+   "dnp3-sa",
+   "modbus-security"
+  ],
+  "TPDO1": [
+   "canopen"
+  ],
+  "TPKT": [
+   "iec-61850-mms",
+   "iccp",
+   "iec-61850-7-420",
+   "iec-61400-25"
+  ],
+  "TR": [
+   "r-goose"
+  ],
+  "TS001": [
+   "lorawan"
+  ],
+  "TSO": [
+   "iccp",
+   "cim-cgmes"
+  ],
+  "TTL": [
+   "r-goose"
+  ],
+  "Thread": [
+   "matter"
+  ],
+  "TotW": [
+   "iec-61850-mms",
+   "iec-61850-7-420",
+   "opc-ua"
+  ],
+  "TurSt": [
+   "iec-61400-25"
+  ],
+  "U-frame": [
+   "iec-104"
+  ],
+  "UA TCP": [
+   "opc-ua"
+  ],
+  "UDP": [
+   "ptp",
+   "r-goose",
+   "ntp",
+   "dnp3",
+   "c37-118",
+   "profinet",
+   "hart",
+   "iso-15118",
+   "dlms-cosem",
+   "ansi-c12",
+   "g3-plc",
+   "lorawan",
+   "bacnet",
+   "matter",
+   "dnp3-sa",
+   "snmp"
+  ],
+  "UNS": [
+   "dnp3"
+  ],
+  "URI": [
+   "opc-ua"
+  ],
+  "URL": [
+   "ocpi",
+   "oscp",
+   "opc-ua"
+  ],
+  "URN": [
+   "iso-15118"
+  ],
+  "UTC": [
+   "iec-61850-goose",
+   "iec-103",
+   "prp-hsr",
+   "ptp",
+   "irig-b",
+   "ntp",
+   "iec-104",
+   "iec-101",
+   "dnp3",
+   "c37-118",
+   "cim-cgmes",
+   "iec-61850-7-420",
+   "ocpp",
+   "ocpi",
+   "ieee-2030-5",
+   "openadr",
+   "oscp",
+   "sparkplug-b",
+   "opc-ua"
+  ],
+  "UTF-8": [
+   "ocpp",
+   "eebus",
+   "iec-62351",
+   "modbus-security"
+  ],
+  "UUID": [
+   "cim-cgmes"
+  ],
+  "UnconfirmedCOVNotification": [
+   "bacnet"
+  ],
+  "Unix time": [
+   "ieee-2030-5"
+  ],
+  "V2G": [
+   "iso-15118"
+  ],
+  "V2GTP": [
+   "iso-15118"
+  ],
+  "VA": [
+   "iec-61850-sv"
+  ],
+  "VAA": [
+   "dlms-cosem"
+  ],
+  "VAT": [
+   "ocpi"
+  ],
+  "VB": [
+   "iec-61850-sv"
+  ],
+  "VC": [
+   "iec-61850-sv"
+  ],
+  "VCC": [
+   "iccp"
+  ],
+  "VEN": [
+   "openadr"
+  ],
+  "VIF": [
+   "m-bus"
+  ],
+  "VLAN": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr",
+   "profinet",
+   "eebus"
+  ],
+  "VN": [
+   "iec-61850-sv",
+   "ntp"
+  ],
+  "VPN": [
+   "iccp",
+   "c37-118",
+   "iec-62443"
+  ],
+  "VSQ": [
+   "iec-103"
+  ],
+  "VT": [
+   "iec-61850-sv"
+  ],
+  "VTN": [
+   "openadr"
+  ],
+  "WAN": [
+   "r-goose",
+   "ntp"
+  ],
+  "WAPC": [
+   "iec-61400-25"
+  ],
+  "WCNV": [
+   "iec-61400-25"
+  ],
+  "WGEN": [
+   "iec-61400-25"
+  ],
+  "WMET": [
+   "iec-61400-25"
+  ],
+  "WNAC": [
+   "iec-61400-25"
+  ],
+  "WROT": [
+   "iec-61400-25"
+  ],
+  "WTUR": [
+   "iec-61400-25"
+  ],
+  "WebSocket": [
+   "ocpp",
+   "eebus"
+  ],
+  "WebSockets": [
+   "bacnet"
+  ],
+  "Who-Is": [
+   "bacnet"
+  ],
+  "WirelessHART": [
+   "hart"
+  ],
+  "WriteProperty": [
+   "bacnet"
+  ],
+  "X.509": [
+   "opc-ua",
+   "iec-62351",
+   "modbus-security"
+  ],
+  "XML": [
+   "iec-61850-mms",
+   "cim-cgmes",
+   "iso-15118",
+   "ieee-2030-5",
+   "openadr"
+  ],
+  "XMPP": [
+   "openadr"
+  ],
+  "XOR": [
+   "hart",
+   "iec-62056-21"
+  ],
+  "ZCL": [
+   "zigbee-se"
+  ],
+  "ZDO": [
+   "zigbee-se"
+  ],
+  "Zigbee": [
+   "zigbee-se"
+  ],
+  "allData": [
+   "iec-61850-goose",
+   "prp-hsr"
+  ],
+  "base64": [
+   "lorawan"
+  ],
+  "bdSeq": [
+   "sparkplug-b"
+  ],
+  "confRev": [
+   "iec-61850-goose",
+   "iec-61850-sv",
+   "prp-hsr"
+  ],
+  "datSet": [
+   "iec-61850-goose",
+   "prp-hsr"
+  ],
+  "eMSP": [
+   "ocpi"
+  ],
+  "goID": [
+   "iec-61850-goose",
+   "prp-hsr"
+  ],
+  "gocbRef": [
+   "iec-61850-goose",
+   "prp-hsr"
+  ],
+  "iCalendar": [
+   "openadr"
+  ],
+  "idToken": [
+   "ocpp"
+  ],
+  "lFDI": [
+   "ieee-2030-5"
+  ],
+  "mDNS": [
+   "eebus"
+  ],
+  "mRID": [
+   "cim-cgmes",
+   "ieee-2030-5"
+  ],
+  "ndsCom": [
+   "iec-61850-goose",
+   "prp-hsr"
+  ],
+  "nonce": [
+   "opc-ua",
+   "iec-62351",
+   "modbus-security"
+  ],
+  "openssl": [
+   "iec-62351",
+   "modbus-security"
+  ],
+  "present-value": [
+   "bacnet"
+  ],
+  "protobuf": [
+   "sparkplug-b"
+  ],
+  "rms": [
+   "iec-61850-sv"
+  ],
+  "sFDI": [
+   "ieee-2030-5"
+  ],
+  "secp256r1": [
+   "ieee-2030-5",
+   "iec-62351"
+  ],
+  "seq": [
+   "sparkplug-b"
+  ],
+  "smpCnt": [
+   "iec-61850-sv"
+  ],
+  "smpSynch": [
+   "iec-61850-sv",
+   "ptp"
+  ],
+  "spBv1.0": [
+   "sparkplug-b"
+  ],
+  "sqNum": [
+   "iec-61850-goose",
+   "prp-hsr",
+   "r-goose"
+  ],
+  "stNum": [
+   "iec-61850-goose",
+   "prp-hsr",
+   "r-goose"
+  ],
+  "svID": [
+   "iec-61850-sv"
+  ],
+  "varint": [
+   "sparkplug-b"
+  ],
+  "wPort": [
+   "dlms-cosem"
+  ],
+  "xDLMS": [
+   "dlms-cosem"
+  ]
+ }
+}

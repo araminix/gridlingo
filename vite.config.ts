@@ -32,7 +32,8 @@ const lessons: Page[] = CATALOG.map((meta) => ({
 }));
 const compare: Page = { path: "compare/", title: `${en["compare.title"]} · Gridlingo`, description: en["compare.lead"] ?? "" };
 /** Every address besides the home page that has its own HTML file. */
-const others: Page[] = [...lessons, compare];
+const glossary: Page = { path: "glossary/", title: `${en["glossary.title"]} · Gridlingo`, description: en["glossary.lead"] ?? "" };
+const others: Page[] = [...lessons, compare, glossary];
 
 const attribute = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

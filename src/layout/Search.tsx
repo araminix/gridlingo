@@ -1,8 +1,9 @@
 import { Search as SearchIcon } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Kbd } from "@/components/ui/kbd";
+import { loadGlossary, type Glossary } from "@/glossary/glossary";
 import { useI18n, type MessageKey } from "@/i18n/i18n";
 import { CATALOG, GROUPS } from "@/lessons/catalog";
 import type { Meta } from "@/lessons/types";
@@ -42,18 +43,26 @@ export function SearchButton({ wide = false }: { wide?: boolean }) {
     );
 }
 
-/**
- * The search dialog, once per page: finds a protocol by its name, its port, the devices it is met on or what it does.
- * Ctrl K or ⌘ K opens it, and "/" when no field has the focus.
- */
 /** The words a protocol is found by, in the reader's language: its name, how it travels, its summary, its devices. */
 export function wordsOf(meta: Meta, t: ReturnType<typeof useI18n>["t"]): string[] {
     return [meta.name, meta.wire, t(`lesson.${meta.id}.summary` as MessageKey), ...meta.devices.map((device) => t(`device.${device}` as MessageKey))];
 }
 
+/** Whether a text holds every word asked for (both in lower case). */
+const holds = (text: string, asked: readonly string[]) => asked.every((word) => text.includes(word));
+/** No more than this many glossary terms are listed: the glossary page has them all. */
+const MOST = 8;
+
+/**
+ * The search dialog, once per page: finds a protocol by its name, its port, the devices it is met on or what it does,
+ * and a glossary term by its letters or its full name. Only what holds every word typed is listed (no loose matches).
+ * Ctrl K or ⌘ K opens it, and "/" when no field has the focus.
+ */
 export function SearchDialog() {
-    const { t } = useI18n();
+    const { t, lang } = useI18n();
     const isOpen = useSyncExternalStore(subscribe, () => open, () => false);
+    const [query, setQuery] = useState("");
+    const [terms, setTerms] = useState<Glossary>({});
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
@@ -67,28 +76,64 @@ export function SearchDialog() {
         return () => removeEventListener("keydown", onKey);
     }, []);
 
+    // The glossary is fetched when the search is first opened, in the reader's language; without it protocols are still found
+    useEffect(() => {
+        if (!isOpen) return;
+        let current = true;
+        loadGlossary(lang).then(
+            (result) => current && setTerms(result),
+            () => undefined,
+        );
+        return () => {
+            current = false;
+        };
+    }, [isOpen, lang]);
+
+    const asked = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const protocols = CATALOG.filter((meta) => holds(wordsOf(meta, t).join(" ").toLocaleLowerCase(), asked));
+    // Terms only once something is typed; the ones whose letters start with it come first
+    const found = asked.length
+        ? Object.entries(terms)
+              .filter(([term, entry]) => holds(`${term} ${entry.full}`.toLocaleLowerCase(), asked))
+              .sort(([a], [b]) => Number(b.toLocaleLowerCase().startsWith(asked[0]!)) - Number(a.toLocaleLowerCase().startsWith(asked[0]!)) || a.length - b.length || a.localeCompare(b))
+              .slice(0, MOST)
+        : [];
+    const go = (path: string) => {
+        setOpen(false);
+        setQuery("");
+        navigate(path);
+    };
+
     return (
-        <CommandDialog open={isOpen} onOpenChange={setOpen} title={t("search.label")} description={t("search.placeholder")}>
-            <CommandInput placeholder={t("search.placeholder")} />
+        <CommandDialog open={isOpen} onOpenChange={(value) => (setOpen(value), value || setQuery(""))} title={t("search.label")} description={t("search.placeholder")} shouldFilter={false}>
+            <CommandInput placeholder={t("search.placeholder")} value={query} onValueChange={setQuery} />
             <CommandList>
                 <CommandEmpty>{t("search.empty")}</CommandEmpty>
-                {GROUPS.map((group) => (
-                    <CommandGroup key={group} heading={t(`group.${group}` as MessageKey)}>
-                        {CATALOG.filter((meta) => meta.group === group).map((meta) => (
-                            <CommandItem
-                                key={meta.id}
-                                value={meta.id}
-                                keywords={wordsOf(meta, t)}
-                                onSelect={() => {
-                                    setOpen(false);
-                                    navigate(`/p/${meta.id}`);
-                                }}
-                                className="flex-col items-start gap-0.5"
-                            >
-                                <span className="font-semibold">{meta.name}</span>
-                                <span className="text-xs text-muted-foreground">{t(`lesson.${meta.id}.summary` as MessageKey)}</span>
+                {found.length > 0 && (
+                    <CommandGroup heading={t("glossary.title")}>
+                        {found.map(([term, entry]) => (
+                            <CommandItem key={term} value={`term ${term}`} onSelect={() => go(`/glossary?q=${encodeURIComponent(term)}`)} className="flex-col items-start gap-0.5">
+                                <span>
+                                    <span dir="ltr" className="font-mono font-bold text-primary">
+                                        {term}
+                                    </span>{" "}
+                                    <span className="font-semibold">{entry.full}</span>
+                                </span>
+                                <span className="text-xs text-muted-foreground">{entry.plain}</span>
                             </CommandItem>
                         ))}
+                    </CommandGroup>
+                )}
+                {GROUPS.filter((group) => protocols.some((meta) => meta.group === group)).map((group) => (
+                    <CommandGroup key={group} heading={t(`group.${group}` as MessageKey)}>
+                        {protocols
+                            .filter((meta) => meta.group === group)
+                            .map((meta) => (
+                                <CommandItem key={meta.id} value={meta.id} onSelect={() => go(`/p/${meta.id}`)} className="flex-col items-start gap-0.5">
+                                    <span className="font-semibold">{meta.name}</span>
+                                    <span className="text-xs text-muted-foreground">{t(`lesson.${meta.id}.summary` as MessageKey)}</span>
+                                </CommandItem>
+                            ))}
                     </CommandGroup>
                 ))}
             </CommandList>

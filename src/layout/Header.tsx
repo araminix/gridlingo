@@ -1,4 +1,4 @@
-import { Columns3 } from "lucide-react";
+import { BookA, Columns3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { MessageKey } from "@/i18n/i18n";
 import { useI18n } from "@/i18n/i18n";
@@ -32,8 +32,8 @@ export function Header({ search = true }: { search?: boolean }) {
             <div className="flex h-12 items-center gap-2 px-3 sm:gap-3 sm:px-4">
                 <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring">
                     <Logo className="size-7" />
-                    {/* The wordmark in the monospace face, lighter than the lesson title beside it */}
-                    <span className="font-mono text-[17px] font-medium tracking-tight">
+                    {/* The wordmark in the monospace face, lighter than the lesson title beside it; on a narrow phone the mark alone, so the row fits */}
+                    <span className="font-mono text-[17px] font-medium tracking-tight max-[480px]:sr-only">
                         Grid<span className="text-primary">lingo</span>
                     </span>
                 </Link>
@@ -51,6 +51,9 @@ export function Header({ search = true }: { search?: boolean }) {
                 <nav aria-label={t("nav.pages")} className="flex shrink-0 items-center gap-1">
                     <PageLink to="/compare" label={t("nav.compare")} current={path === "/compare"} compact={!!title}>
                         <Columns3 aria-hidden="true" />
+                    </PageLink>
+                    <PageLink to="/glossary" label={t("glossary.title")} current={path === "/glossary"} compact={!!title}>
+                        <BookA aria-hidden="true" />
                     </PageLink>
                 </nav>
                 <div className="ms-auto flex items-center gap-2">
