@@ -20,7 +20,7 @@ import { IrigFrame } from "@/playground/IrigFrame";
 import { PilotDuty } from "@/playground/PilotDuty";
 import { SampleFile } from "@/playground/SampleFile";
 import { SclExplorer } from "@/playground/SclExplorer";
-import { finish, useDone } from "@/progress";
+import { finish, remember, useDone } from "@/progress";
 import { Link } from "@/router";
 import { usePersisted } from "@/settings";
 import { ByteInspector, frameSize } from "@/viz/ByteInspector";
@@ -168,9 +168,11 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
         [last],
     );
 
-    // A lesson is finished once its last step is on screen, however the reader got there
+    // A lesson is finished once its last step is on screen, however the reader got there; the library offers to continue
+    // at the step shown last
     useEffect(() => {
         if (current === last) finish(meta.id);
+        remember({ id: meta.id, step: current + 1, steps: last + 1 });
     }, [current, last, meta.id]);
 
     // The next frame of the step goes out once the one before has arrived

@@ -1,12 +1,13 @@
-import { CircleCheck, Columns3 } from "lucide-react";
+import { ArrowRight, CircleCheck, Columns3 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { useI18n, type MessageKey } from "@/i18n/i18n";
 import { GroupIcon, groupVars } from "@/layout/GroupIcon";
 import { SearchButton } from "@/layout/Search";
-import { CATALOG, GROUPS } from "@/lessons/catalog";
+import { CATALOG, GROUPS, metaOf } from "@/lessons/catalog";
 import type { DeviceKind, Frame, Scene } from "@/lessons/types";
 import { cn } from "@/lib/utils";
-import { useDone } from "@/progress";
+import { reset, useDone, useLast } from "@/progress";
 import { Link } from "@/router";
 import { SiteScene, useReducedMotion } from "@/viz/SiteScene";
 
@@ -54,11 +55,63 @@ function HeroScene() {
     return <SiteScene scene={HERO} frame={reduced ? undefined : HERO_FRAMES[index]} words={words} plate />;
 }
 
+/**
+ * For a reader who has been here before: how far they are, the way back to the lesson and step shown last, and a way to
+ * start over (asked twice: it cannot be undone). A first visit shows none of it.
+ */
+function Progress({ finished }: { finished: number }) {
+    const { t } = useI18n();
+    const last = useLast();
+    const [asking, setAsking] = useState(false);
+    const meta = last ? metaOf(last.id) : undefined;
+    if (!finished && !meta) return null;
+    return (
+        <div data-testid="progress" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl border bg-card p-3">
+            <div className="min-w-56 flex-1 space-y-1.5">
+                <p className="text-sm text-muted-foreground">{t("nav.progress", { done: finished, total: CATALOG.length })}</p>
+                <div className="h-1.5 bg-muted" aria-hidden="true">
+                    <div className="h-1.5 bg-[linear-gradient(90deg,var(--primary),var(--gold))]" style={{ width: `${(finished / CATALOG.length) * 100}%` }} />
+                </div>
+            </div>
+            {asking ? (
+                <div role="alertdialog" aria-label={t("home.reset")} className="flex flex-wrap items-center gap-2 text-sm">
+                    <span>{t("home.resetAsk")}</span>
+                    <Button variant="destructive" size="sm" onClick={() => (reset(), setAsking(false))}>
+                        {t("home.resetYes")}
+                    </Button>
+                    <Button variant="outline" size="sm" autoFocus onClick={() => setAsking(false)}>
+                        {t("home.resetNo")}
+                    </Button>
+                </div>
+            ) : (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    {meta && last && <span className="text-xs text-muted-foreground">{t("home.last", { name: meta.name, n: last.step, total: last.steps })}</span>}
+                    {meta && last && (
+                        <Button asChild className="h-9">
+                            <Link to={`/p/${meta.id}${last.step > 1 ? `?step=${last.step}` : ""}`}>
+                                {t("home.continue", { name: meta.name })}
+                                <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
+                            </Link>
+                        </Button>
+                    )}
+                    <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => setAsking(true)}>
+                        {t("home.reset")}
+                    </Button>
+                </div>
+            )}
+        </div>
+    );
+}
+
 export function Home() {
     const { t } = useI18n();
     const done = useDone();
     const [device, setDevice] = useState<DeviceKind | null>(null);
-    const shown = CATALOG.filter((meta) => !device || meta.devices.includes(device));
+    const [todo, setTodo] = useState(false);
+    const finished = CATALOG.filter((meta) => done.includes(meta.id));
+    // Without any progress there is nothing to leave out
+    const hideDone = todo && finished.length > 0;
+    const shown = CATALOG.filter((meta) => (!device || meta.devices.includes(device)) && !(hideDone && done.includes(meta.id)));
     // The same title as on a first visit, after coming back from a lesson too
     useEffect(() => {
         document.title = `Gridlingo · ${t("home.title")}`;
@@ -95,6 +148,7 @@ export function Home() {
             </section>
 
             <section aria-labelledby="library" className="space-y-6 px-4 py-6 sm:px-6">
+                <Progress finished={finished.length} />
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <h2 id="library" className="text-2xl font-bold tracking-tight">
                         {t("home.library", { count: CATALOG.length })}
@@ -105,6 +159,22 @@ export function Home() {
                         aria-label={t("home.filter")}
                         className="-mx-4 -my-1 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:m-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:p-0"
                     >
+                        {finished.length > 0 && (
+                            <>
+                                <button
+                                    type="button"
+                                    aria-pressed={todo}
+                                    onClick={() => setTodo(!todo)}
+                                    className={cn(
+                                        "min-h-9 shrink-0 rounded-sm border px-3 text-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                        todo ? "border-gold bg-gold-soft font-semibold text-gold-foreground" : "bg-card hover:border-gold",
+                                    )}
+                                >
+                                    {t("home.todo")}
+                                </button>
+                                <span aria-hidden="true" className="w-px shrink-0 self-stretch bg-border" />
+                            </>
+                        )}
                         {[null, ...FILTERS].map((kind) => (
                             <button
                                 key={kind ?? "all"}
@@ -122,16 +192,21 @@ export function Home() {
                     </div>
                 </div>
 
+                {!shown.length && <p className="text-muted-foreground">{t("search.empty")}</p>}
                 {GROUPS.map((group) => {
                     const items = shown.filter((meta) => meta.group === group);
+                    const all = CATALOG.filter((meta) => meta.group === group);
                     if (!items.length) return null;
                     return (
                         <section key={group} aria-labelledby={`group-${group}`} className="space-y-2.5" style={groupVars(group)}>
                             <div className="flex items-center gap-2.5">
                                 <GroupIcon group={group} className="size-8" />
                                 <div>
-                                    <h3 id={`group-${group}`} className="text-lg leading-tight font-bold">
+                                    <h3 id={`group-${group}`} className="flex flex-wrap items-baseline gap-x-2.5 text-lg leading-tight font-bold">
                                         {t(`group.${group}` as MessageKey)}
+                                        {finished.length > 0 && (
+                                            <span className="font-mono text-xs font-medium text-[var(--g)]">{t("home.groupDone", { done: all.filter((meta) => done.includes(meta.id)).length, total: all.length })}</span>
+                                        )}
                                     </h3>
                                     <p className="text-sm text-muted-foreground">{t(`group.${group}.sub` as MessageKey)}</p>
                                 </div>

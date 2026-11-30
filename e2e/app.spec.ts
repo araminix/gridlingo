@@ -235,6 +235,29 @@ test("the last step of a lesson offers the next lesson, and the one before", asy
     await expect(caption(page)).toHaveText(/^Step 1 of/);
 });
 
+test("the library shows a returning reader their progress, the way back, and what is left", async ({ page }) => {
+    await open(page, "/");
+    await expect(page.getByTestId("progress")).toHaveCount(0);
+    await page.goto("/p/iec-104");
+    await page.getByTestId("stage").locator("ol li button").last().click();
+    await page.goto("/p/dnp3?step=3");
+    await expect(caption(page)).toHaveText(/^Step 3 of/);
+    await page.goto("/");
+    const strip = page.getByTestId("progress");
+    await expect(strip).toContainText("Your progress: 1 of 48 lessons finished");
+    await expect(strip).toContainText(/Last opened: DNP3, step 3 of \d/);
+    await expect(page.getByRole("heading", { name: /Control center and RTU/ })).toContainText("1 of 6 finished");
+    await page.getByRole("button", { name: "Not finished yet" }).click();
+    await expect(page.locator("#main ul a")).toHaveCount(47);
+    await strip.getByRole("link", { name: "Continue DNP3" }).click();
+    await expect(caption(page)).toHaveText(/^Step 3 of/);
+    await page.goto("/");
+    await strip.getByRole("button", { name: "Start over" }).click();
+    await strip.getByRole("button", { name: "Yes, clear it" }).click();
+    await expect(strip).toHaveCount(0);
+    await expect(page.locator("#main ul a")).toHaveCount(48);
+});
+
 test("the header leads to the comparison page from anywhere", async ({ page }) => {
     await open(page, "/p/mqtt");
     await page.getByRole("banner").getByRole("link", { name: "Compare" }).click();
