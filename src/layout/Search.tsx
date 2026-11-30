@@ -5,9 +5,10 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { Kbd } from "@/components/ui/kbd";
 import { loadGlossary, type Glossary } from "@/glossary/glossary";
 import { useI18n, type MessageKey } from "@/i18n/i18n";
-import { CATALOG, GROUPS } from "@/lessons/catalog";
+import { CATALOG, GROUPS, metaOf } from "@/lessons/catalog";
 import type { Meta } from "@/lessons/types";
 import { navigate } from "@/router";
+import { loadIndex, type SearchIndex } from "@/search";
 
 // One search for the whole site: every button opens the same dialog
 const listeners = new Set<() => void>();
@@ -55,7 +56,7 @@ const MOST = 8;
 
 /**
  * The search dialog, once per page: finds a protocol by its name, its port, the devices it is met on or what it does,
- * and a glossary term by its letters or its full name. Only what holds every word typed is listed (no loose matches).
+ * a glossary term by its letters or its full name, and a message by its technical name. Only what holds every word typed is listed (no loose matches).
  * Ctrl K or ⌘ K opens it, and "/" when no field has the focus.
  */
 export function SearchDialog() {
@@ -63,6 +64,7 @@ export function SearchDialog() {
     const isOpen = useSyncExternalStore(subscribe, () => open, () => false);
     const [query, setQuery] = useState("");
     const [terms, setTerms] = useState<Glossary>({});
+    const [index, setIndex] = useState<SearchIndex | null>(null);
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
@@ -84,6 +86,10 @@ export function SearchDialog() {
             (result) => current && setTerms(result),
             () => undefined,
         );
+        loadIndex().then(
+            (result) => current && setIndex(result),
+            () => undefined,
+        );
         return () => {
             current = false;
         };
@@ -98,6 +104,8 @@ export function SearchDialog() {
               .sort(([a], [b]) => Number(b.toLocaleLowerCase().startsWith(asked[0]!)) - Number(a.toLocaleLowerCase().startsWith(asked[0]!)) || a.length - b.length || a.localeCompare(b))
               .slice(0, MOST)
         : [];
+    // A frame's technical name ("STARTDT act", "C_IC_NA_1"): the lesson opens on the step that sends it
+    const messages = asked.length ? (index?.messages ?? []).filter(([, , , name]) => holds(name.toLocaleLowerCase(), asked)).slice(0, MOST) : [];
     const go = (path: string) => {
         setOpen(false);
         setQuery("");
@@ -136,6 +144,20 @@ export function SearchDialog() {
                             ))}
                     </CommandGroup>
                 ))}
+                {messages.length > 0 && (
+                    <CommandGroup heading={t("search.messages")}>
+                        {messages.map(([lesson, step, steps, name]) => (
+                            <CommandItem key={`${lesson} ${name}`} value={`message ${lesson} ${name}`} onSelect={() => go(`/p/${lesson}${step > 1 ? `?step=${step}` : ""}`)} className="flex-col items-start gap-0.5">
+                                <span dir="ltr" className="font-mono font-semibold">
+                                    {name}
+                                </span>
+                                <span className="text-xs text-muted-foreground">
+                                    {metaOf(lesson)?.name} · {t("player.step", { n: step, total: steps })}
+                                </span>
+                            </CommandItem>
+                        ))}
+                    </CommandGroup>
+                )}
             </CommandList>
         </CommandDialog>
     );

@@ -59,6 +59,22 @@ test("search lists only what holds the words typed, and finds glossary terms", a
     await expect(page.getByTestId("terms")).toContainText("Used in");
 });
 
+test("search finds a message by its name, and opens the lesson on the step that sends it", async ({ page }) => {
+    await open(page, "/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox").fill("startdt con");
+    await expect(dialog.getByRole("option").first()).toContainText("IEC 60870-5-104 · Step 2 of 6");
+    await dialog.getByRole("option").first().click();
+    await expect(page).toHaveURL(/\/p\/iec-104\?step=2$/);
+    await expect(caption(page)).toHaveText(/^Step 2 of 6/);
+    // From within the lesson, to another of its steps
+    await page.keyboard.press("Control+k");
+    await dialog.getByRole("combobox").fill("M_DP_TB_1");
+    await dialog.getByRole("option", { name: /IEC 60870-5-104/ }).first().click();
+    await expect(caption(page)).toHaveText(/^Step 6 of 6/);
+});
+
 test("the glossary lists every term, filters them, and leads to the lessons that use one", async ({ page }) => {
     await open(page, "/");
     await page.getByRole("banner").getByRole("link", { name: "Glossary" }).click();

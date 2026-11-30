@@ -22,7 +22,7 @@ import { SampleFile } from "@/playground/SampleFile";
 import { SclExplorer } from "@/playground/SclExplorer";
 import { finish, remember, useDone } from "@/progress";
 import { cn } from "@/lib/utils";
-import { Link } from "@/router";
+import { Link, useSearch } from "@/router";
 import { usePersisted } from "@/settings";
 import { ByteInspector, CopyHex, frameSize } from "@/viz/ByteInspector";
 import { DeviceState } from "@/viz/DeviceState";
@@ -178,6 +178,15 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
         },
         [last],
     );
+
+    // The search can send the reader to another step of the lesson already open: the address changes, and the step follows
+    const address = useSearch();
+    useEffect(() => {
+        const asked = stepInAddress(last + 1);
+        if (asked !== current) go(asked);
+        // Only when the address changes: moving through the lesson rewrites the address itself
+        // oxlint-disable-next-line react-hooks/exhaustive-deps
+    }, [address]);
 
     // A lesson is finished once its last step is on screen, however the reader got there; the library offers to continue
     // at the step shown last
