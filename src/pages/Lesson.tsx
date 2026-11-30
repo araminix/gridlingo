@@ -185,30 +185,38 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     const doneMs = reduced ? 0 : (sent - 1) * FRAME_MS;
     const progress = playing ? { key: `${current}`, from: doneMs / stepMs, ms: stepMs - doneMs } : undefined;
 
-    // The arrow keys move between steps (mirrored in right-to-left languages), unless a field or a menu has the focus
+    const togglePlay = useCallback(() => {
+        if (playing) return setPlaying(false);
+        if (current >= last) go(0);
+        setPlaying(true);
+    }, [playing, current, last, go]);
+
+    // The arrow keys move between steps (mirrored in right-to-left languages), Home and End go to the first and the last
+    // one, and Space plays or pauses, unless a field or a menu has the focus
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
             if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey || (target && (target.isContentEditable || target.closest("input, textarea, select, [role=listbox], [role=menu], [role=dialog], [role=tablist]")))) return;
             const forward = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
             const back = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
-            if (event.key !== forward && event.key !== back) return;
-            // A view that scrolls sideways and has the focus keeps the arrows for scrolling
+            if (event.key === " ") {
+                // On a button, a link or a term, Space presses that; held down, it would flicker between play and pause
+                if (event.repeat || target?.closest("button, a, summary, [role=button]")) return;
+                event.preventDefault();
+                return togglePlay();
+            }
+            const to = event.key === forward ? current + 1 : event.key === back ? current - 1 : event.key === "Home" ? 0 : event.key === "End" ? last : null;
+            if (to === null) return;
+            // A view that scrolls sideways and has the focus keeps the keys for scrolling
             const region = target?.closest<HTMLElement>("[role=region]");
             if (region && region.scrollWidth > region.clientWidth) return;
             event.preventDefault();
             setPlaying(false);
-            go(current + (event.key === forward ? 1 : -1));
+            go(to);
         };
         addEventListener("keydown", onKey);
         return () => removeEventListener("keydown", onKey);
-    }, [current, dir, go]);
-
-    const togglePlay = () => {
-        if (playing) return setPlaying(false);
-        if (current >= last) go(0);
-        setPlaying(true);
-    };
+    }, [current, dir, go, last, togglePlay]);
 
     const wire = selected && `${selected.name} · ${words.device(selected.from)} → ${(typeof selected.to === "string" ? [selected.to] : selected.to).map((to) => words.device(to)).join(", ")}`;
     const facts = <Facts meta={meta} words={words} keys={lesson.facts} />;

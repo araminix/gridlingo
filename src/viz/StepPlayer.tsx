@@ -78,7 +78,7 @@ export function StepControls({ current, last, playing, onGo, onPlay }: { current
             <Button variant="outline" size="icon" className="size-10" onClick={() => onGo(current - 1)} disabled={current === 0} aria-label={t("player.back")}>
                 <ChevronLeft className="rtl:rotate-180" />
             </Button>
-            <Button className="h-10 min-w-28 px-4" onClick={onPlay}>
+            <Button className="h-10 min-w-28 px-4" onClick={onPlay} aria-keyshortcuts="Space">
                 {playing ? <Pause /> : <Play />}
                 {playing ? t("player.pause") : t("player.play")}
             </Button>

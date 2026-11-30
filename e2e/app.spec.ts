@@ -56,6 +56,16 @@ test("a lesson moves step by step, with the buttons, the keys and on its own", a
         await expect(caption(page)).toHaveText(/^Step 3 of 6/);
         await page.locator("body").press("ArrowLeft");
         await expect(caption(page)).toHaveText(/^Step 2 of 6/);
+        await page.locator("body").press("End");
+        await expect(caption(page)).toHaveText(/^Step 6 of 6/);
+        await page.locator("body").press("Home");
+        await expect(caption(page)).toHaveText(/^Step 1 of 6/);
+        await page.locator("body").press("Space");
+        await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+        await page.locator("body").press("Space");
+        await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
+        await page.locator("body").press("ArrowRight");
+        await expect(caption(page)).toHaveText(/^Step 2 of 6/);
     }
     await page.getByRole("button", { name: "Play" }).click();
     await page.clock.runFor(2700);
