@@ -19,6 +19,8 @@
     "nav.protocols": "Protocolos",
     "nav.all": "Todos los protocolos",
     "nav.filter": "Filtrar protocolos",
+    "nav.compare": "Comparar",
+    "nav.pages": "Páginas",
     "nav.progress": "Tu progreso: {{done}} de {{total}} lecciones terminadas",
     "nav.progressHint": "Una lección cuenta como terminada cuando la reproduces hasta su último paso. Solo se guarda en este navegador.",
     "lesson.loading": "Cargando la lección",

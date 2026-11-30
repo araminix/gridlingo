@@ -222,6 +222,13 @@ test("the comparison page sets up to four protocols side by side, and keeps the 
     await expect(page.getByTestId("column-dnp3")).toBeVisible();
 });
 
+test("the header leads to the comparison page from anywhere", async ({ page }) => {
+    await open(page, "/p/mqtt");
+    await page.getByRole("banner").getByRole("link", { name: "Compare" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "One event, several protocols" })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Compare" })).toHaveAttribute("aria-current", "page");
+});
+
 test("a first visit starts light, even on a device set to dark", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");

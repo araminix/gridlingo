@@ -1,7 +1,10 @@
+import { Columns3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { MessageKey } from "@/i18n/i18n";
 import { useI18n } from "@/i18n/i18n";
-import { Link } from "@/router";
+import { Link, usePath } from "@/router";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import { GroupIcon, groupVars } from "./GroupIcon";
 import { LanguageMenu } from "./LanguageMenu";
 import { Logo } from "./Logo";
@@ -23,6 +26,7 @@ function GithubMark() {
 export function Header({ search = true }: { search?: boolean }) {
     const { t } = useI18n();
     const title = usePageTitle();
+    const path = usePath();
     return (
         <header className="sticky top-0 z-30 border-b bg-card/90 backdrop-blur supports-[backdrop-filter]:bg-card/75">
             <div className="flex h-12 items-center gap-2 px-3 sm:gap-3 sm:px-4">
@@ -43,11 +47,17 @@ export function Header({ search = true }: { search?: boolean }) {
                         </span>
                     </div>
                 )}
+                {/* The pages beside the library: a word on wide screens, an icon where the row is full (a lesson's title, a phone) */}
+                <nav aria-label={t("nav.pages")} className="flex shrink-0 items-center gap-1">
+                    <PageLink to="/compare" label={t("nav.compare")} current={path === "/compare"} compact={!!title}>
+                        <Columns3 aria-hidden="true" />
+                    </PageLink>
+                </nav>
                 <div className="ms-auto flex items-center gap-2">
                     {search && <SearchButton />}
                     <LanguageMenu />
                     <ThemeSwitch />
-                    <Button variant="outline" size="icon" className="size-9 max-[380px]:hidden" asChild>
+                    <Button variant="outline" size="icon" className="size-9 max-[480px]:hidden" asChild>
                         <a href={REPOSITORY} aria-label={t("app.source")}>
                             <GithubMark />
                         </a>
@@ -56,6 +66,24 @@ export function Header({ search = true }: { search?: boolean }) {
             </div>
             <SearchDialog />
         </header>
+    );
+}
+
+/** A link to one of the site's pages, in the header: marked while that page is open. */
+function PageLink({ to, label, current, compact, children }: { to: string; label: string; current: boolean; compact: boolean; children: ReactNode }) {
+    return (
+        <Link
+            to={to}
+            aria-current={current ? "page" : undefined}
+            title={label}
+            className={cn(
+                "flex h-9 items-center gap-1.5 rounded-md px-2 text-sm font-medium outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0",
+                current ? "bg-accent text-accent-foreground" : "text-muted-foreground",
+            )}
+        >
+            {children}
+            <span className={cn("max-sm:sr-only", compact && "xl:not-sr-only sr-only")}>{label}</span>
+        </Link>
     );
 }
 
