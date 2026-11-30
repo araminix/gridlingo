@@ -1,5 +1,6 @@
 import { useI18n } from "@/i18n/i18n";
 import { Footer, Header } from "@/layout/Header";
+import { LoadBoundary } from "@/layout/LoadError";
 import { PageTitleProvider } from "@/layout/PageTitle";
 import { Home } from "@/pages/Home";
 import { NotFound } from "@/pages/NotFound";
@@ -25,6 +26,7 @@ export function App() {
                 {t("app.skip")}
             </a>
             <Header />
+            <LoadBoundary key={path}>
             {path === "/" ? (
                 <Home />
             ) : path === "/compare" ? (
@@ -38,6 +40,7 @@ export function App() {
             ) : (
                 <NotFound />
             )}
+            </LoadBoundary>
             <Footer />
             </PageTitleProvider>
         </Direction.Provider>

@@ -65,8 +65,9 @@ describe("the site", () => {
 describe("the sequence view", () => {
     it("draws one row per frame, the chosen one pressed", () => {
         const onSelect = vi.fn();
-        inEnglish(<SequenceDiagram actors={iec104.actors} frames={iec104.frames.slice(0, 4)} selected="gi-act" onSelect={onSelect} words={words104} />);
-        const rows = screen.getAllByRole("button");
+        const { container } = inEnglish(<SequenceDiagram actors={iec104.actors} frames={iec104.frames.slice(0, 4)} selected="gi-act" onSelect={onSelect} words={words104} />);
+        // Within this view only: the byte inspector drawn by a test above has buttons of its own
+        const rows = within(container).getAllByRole("button");
         expect(rows).toHaveLength(4);
         expect(rows[3]!.getAttribute("aria-pressed")).toBe("true");
         fireEvent.click(rows[1]!);

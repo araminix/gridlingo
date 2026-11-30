@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n, type MessageKey } from "@/i18n/i18n";
 import { GroupIcon, groupVars } from "@/layout/GroupIcon";
+import { LoadError } from "@/layout/LoadError";
 import { useSetPageTitle } from "@/layout/PageTitle";
 import { ProtocolNav } from "@/layout/ProtocolNav";
 import { metaOf } from "@/lessons/catalog";
@@ -44,13 +45,23 @@ const READ_MS = 2200;
 export function LessonPage({ id }: { id: string }) {
     const { lang, t } = useI18n();
     const meta = metaOf(id);
-    const [loaded, setLoaded] = useState<Loaded | null | undefined>(undefined);
+    // What was loaded, and for which lesson: while the next lesson is on its way, the one before is not shown under its
+    // name. "failed" when it did not arrive.
+    const [state, setState] = useState<{ id: string; result: Loaded | null | "failed" } | undefined>(undefined);
     const [glossary, setGlossary] = useState<Glossary>({});
 
     useEffect(() => {
         let current = true;
-        void loadLesson(id, lang).then((result) => current && setLoaded(result));
-        void loadGlossary(lang).then((result) => current && setGlossary(result));
+        loadLesson(id, lang).then(
+            (result) => current && setState({ id, result }),
+            // A lesson already on screen stays (its texts in the language before) when only the new language failed
+            () => current && setState((before) => (before?.id === id && before.result && before.result !== "failed" ? before : { id, result: "failed" })),
+        );
+        // Without the glossary the lesson still reads; its terms are just not explained
+        loadGlossary(lang).then(
+            (result) => current && setGlossary(result),
+            () => undefined,
+        );
         return () => {
             current = false;
         };
@@ -63,7 +74,9 @@ export function LessonPage({ id }: { id: string }) {
         };
     }, [meta]);
 
+    const loaded = state?.id === id ? state.result : undefined;
     if (!meta || loaded === null) return <NotFound />;
+    if (loaded === "failed") return <LoadError />;
     if (!loaded) return <main id="main" className="min-h-[60vh]" aria-busy="true" aria-label={t("lesson.loading")} />;
     return (
         <GlossaryProvider glossary={glossary}>
@@ -163,10 +176,13 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
             const target = event.target as HTMLElement | null;
-            if (event.altKey || event.ctrlKey || event.metaKey || (target && (target.isContentEditable || target.closest("input, textarea, select, [role=listbox], [role=menu], [role=dialog], [role=tablist]")))) return;
+            if (event.shiftKey || event.altKey || event.ctrlKey || event.metaKey || (target && (target.isContentEditable || target.closest("input, textarea, select, [role=listbox], [role=menu], [role=dialog], [role=tablist]")))) return;
             const forward = dir === "rtl" ? "ArrowLeft" : "ArrowRight";
             const back = dir === "rtl" ? "ArrowRight" : "ArrowLeft";
             if (event.key !== forward && event.key !== back) return;
+            // A view that scrolls sideways and has the focus keeps the arrows for scrolling
+            const region = target?.closest<HTMLElement>("[role=region]");
+            if (region && region.scrollWidth > region.clientWidth) return;
             event.preventDefault();
             setPlaying(false);
             go(current + (event.key === forward ? 1 : -1));
@@ -241,7 +257,15 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                                 {t("nav.all")}
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side={dir === "rtl" ? "right" : "left"} className="w-80 overflow-y-auto p-4">
+                        {/* The sheet itself takes the focus, not the filter field: that would bring up a phone's keyboard over the list */}
+                        <SheetContent
+                            side={dir === "rtl" ? "right" : "left"}
+                            className="w-80 overflow-y-auto p-4"
+                            onOpenAutoFocus={(event) => {
+                                event.preventDefault();
+                                (event.currentTarget as HTMLElement).focus();
+                            }}
+                        >
                             <SheetHeader className="p-0">
                                 <SheetTitle>{t("nav.protocols")}</SheetTitle>
                                 <SheetDescription className="sr-only">{t("nav.all")}</SheetDescription>
@@ -313,7 +337,7 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                         action={frameSize(selected) ? <span className="font-mono text-xs text-muted-foreground">{t("frames.bytes", { count: frameSize(selected) })}</span> : undefined}
                     >
                         <div className="p-3">
-                            <ByteInspector frame={selected} words={words} />
+                            <ByteInspector key={selected.id} frame={selected} words={words} />
                         </div>
                     </Section>
                 )}

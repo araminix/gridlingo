@@ -59,6 +59,10 @@ export function Home() {
     const done = useDone();
     const [device, setDevice] = useState<DeviceKind | null>(null);
     const shown = CATALOG.filter((meta) => !device || meta.devices.includes(device));
+    // The same title as on a first visit, after coming back from a lesson too
+    useEffect(() => {
+        document.title = `Gridlingo · ${t("home.title")}`;
+    }, [t]);
 
     return (
         <main id="main">

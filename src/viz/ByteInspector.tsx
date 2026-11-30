@@ -18,10 +18,16 @@ export const sizeOf = (fields: readonly Field[]) => fields.reduce((sum, [hex]) =
 /** A frame's size on the wire: as given, when its fields show only part of it, or the bytes of its fields. */
 export const frameSize = (frame: Frame) => frame.size ?? sizeOf(frame.fields ?? []);
 
-/** The bytes of a frame, coloured by what they carry, and what each run means. Hovering one shows its meaning. */
+/**
+ * The bytes of a frame, coloured by what they carry, and what each run means. Hovering a run lights its meaning; a tap,
+ * a click or the keyboard keeps it lit (a touch screen has no hover), until it is picked again.
+ */
 export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) {
     const { t } = useI18n();
     const [hovered, setHovered] = useState<number | null>(null);
+    const [pinned, setPinned] = useState<number | null>(null);
+    const lit = hovered ?? pinned;
+    const pin = (i: number) => setPinned(pinned === i ? null : i);
     const fields = frame.fields ?? [];
 
     if (!fields.length) {
@@ -49,17 +55,21 @@ export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) 
             )}
             <ol dir="ltr" className="flex flex-wrap gap-1.5" aria-label={t("bytes.title")}>
                 {fields.map(([hex, role, key], i) => (
-                    <li
-                        key={i}
-                        onPointerEnter={() => setHovered(i)}
-                        onPointerLeave={() => setHovered(null)}
-                        className={cn("flex flex-col gap-1 rounded-md px-2 py-1.5 transition-shadow", hovered === i && "ring-2 ring-primary")}
-                        style={{ background: roleColor(role) }}
-                    >
-                        <span className="font-mono text-[15px] font-semibold tracking-wide whitespace-pre-wrap">{hex}</span>
-                        <span dir="auto" className="text-[11px] text-foreground/75">
-                            {words.field(key).name}
-                        </span>
+                    <li key={i} className="flex">
+                        <button
+                            type="button"
+                            aria-pressed={pinned === i}
+                            onClick={() => pin(i)}
+                            onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(i)}
+                            onPointerLeave={() => setHovered(null)}
+                            className={cn("flex cursor-pointer flex-col gap-1 rounded-md px-2 py-1.5 text-start outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring", lit === i && "ring-2 ring-primary")}
+                            style={{ background: roleColor(role) }}
+                        >
+                            <span className="font-mono text-[15px] font-semibold tracking-wide whitespace-pre-wrap">{hex}</span>
+                            <span dir="auto" className="text-[11px] text-foreground/75">
+                                {words.field(key).name}
+                            </span>
+                        </button>
                     </li>
                 ))}
             </ol>
@@ -75,9 +85,11 @@ export function ByteInspector({ frame, words }: { frame: Frame; words: Words }) 
                 {fields.map(([hex, role, key], i) => (
                     <div
                         key={i}
-                        onPointerEnter={() => setHovered(i)}
+                        // Not when the click was on a glossary term in the text, or inside the note it opened
+                        onClick={(event) => (event.target as HTMLElement).closest("button, [role=dialog]") || pin(i)}
+                        onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(i)}
                         onPointerLeave={() => setHovered(null)}
-                        className={cn("flex items-start gap-3 border-b py-2 text-sm", hovered === i && "bg-accent/60")}
+                        className={cn("flex items-start gap-3 border-b py-2 text-sm", lit === i && "bg-accent/60")}
                     >
                         <dt dir="ltr" className="max-w-[45%] min-w-16 shrink-0 rounded-sm px-1.5 py-0.5 text-center font-mono text-xs font-semibold break-words" style={{ background: roleColor(role) }}>
                             {hex}

@@ -1,5 +1,5 @@
 import { CircleCheck, Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { useI18n, type MessageKey } from "@/i18n/i18n";
 import { CATALOG, GROUPS } from "@/lessons/catalog";
@@ -17,13 +17,23 @@ export function ProtocolNav({ current, onPick }: { current: string; onPick?: () 
     const { t } = useI18n();
     const done = useDone();
     const [query, setQuery] = useState("");
+    // The current protocol is in sight when the list appears: the box the list scrolls in is moved, never the page
+    const nav = useRef<HTMLElement>(null);
+    useEffect(() => {
+        const link = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
+        let box = nav.current?.parentElement;
+        while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+        if (!link || !box) return;
+        const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+        if (top < box.scrollTop + 48 || top + link.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top - box.clientHeight / 2);
+    }, [current]);
     const asked = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const shown = CATALOG.filter((meta) => {
         const words = wordsOf(meta, t).join(" ").toLocaleLowerCase();
         return asked.every((word) => words.includes(word));
     });
     return (
-        <nav aria-label={t("nav.protocols")} className="space-y-4">
+        <nav ref={nav} aria-label={t("nav.protocols")} className="space-y-4">
             <div className="space-y-2">
                 <p className="text-sm text-muted-foreground">{t("nav.progress", { done: done.length, total: CATALOG.length })}</p>
                 <p className="text-xs text-muted-foreground">{t("nav.progressHint")}</p>

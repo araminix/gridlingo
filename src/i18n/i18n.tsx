@@ -42,12 +42,18 @@ const I18nContext = createContext<I18n | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
     const [lang, setLang] = usePersisted<LanguageCode>("gridlingo.lang", detectLanguage(navigator.languages ?? []), isLanguage);
-    const [dictionary, setDictionary] = useState<Partial<Dictionary>>(en);
+    // Nothing is drawn until the first language's texts are here, so a reader of another language never sees English
+    // flash by; a later change of language keeps the old texts on screen until the new ones arrive
+    const [dictionary, setDictionary] = useState<Partial<Dictionary> | null>(lang === "en" ? en : null);
 
     useEffect(() => {
         let current = true;
         const load = lang === "en" ? Promise.resolve(en) : loaders[`./locales/${lang}.json`]?.();
-        void load?.then((loaded) => current && setDictionary(loaded));
+        // If the texts do not arrive, English (or the language before) is better than an empty page
+        (load ?? Promise.resolve(en)).then(
+            (loaded) => current && setDictionary(loaded),
+            () => current && setDictionary((before) => before ?? en),
+        );
         document.documentElement.lang = lang;
         document.documentElement.dir = directionOf(lang);
         return () => {
@@ -55,10 +61,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         };
     }, [lang]);
 
-    const t = useCallback((key: MessageKey, params?: Params) => translate(dictionary, key, params, lang), [dictionary, lang]);
+    const t = useCallback((key: MessageKey, params?: Params) => translate(dictionary ?? en, key, params, lang), [dictionary, lang]);
     const number = useCallback((value: number, digits = 0) => new Intl.NumberFormat(lang, { maximumFractionDigits: digits }).format(value), [lang]);
     const value = useMemo(() => ({ lang, dir: directionOf(lang), setLang, t, number }), [lang, setLang, t, number]);
-    return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+    return <I18nContext.Provider value={value}>{dictionary ? children : null}</I18nContext.Provider>;
 }
 
 export function useI18n(): I18n {
