@@ -222,6 +222,19 @@ test("the comparison page sets up to four protocols side by side, and keeps the 
     await expect(page.getByTestId("column-dnp3")).toBeVisible();
 });
 
+test("the last step of a lesson offers the next lesson, and the one before", async ({ page }) => {
+    await open(page, "/p/iec-104");
+    await expect(page.getByTestId("next-lesson")).toHaveCount(0);
+    await page.getByTestId("stage").locator("ol li button").last().click();
+    const band = page.getByTestId("next-lesson");
+    await expect(band).toContainText("Lesson finished · 1 of 48");
+    await expect(band).toContainText("Next: IEC 60870-5-101");
+    await expect(band.getByRole("link", { name: "Previous: NTP / SNTP" })).toBeVisible();
+    await band.getByRole("link", { name: "Next lesson" }).click();
+    await expect(page).toHaveURL(/\/p\/iec-101$/);
+    await expect(caption(page)).toHaveText(/^Step 1 of/);
+});
+
 test("the header leads to the comparison page from anywhere", async ({ page }) => {
     await open(page, "/p/mqtt");
     await page.getByRole("banner").getByRole("link", { name: "Compare" }).click();

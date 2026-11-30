@@ -1,4 +1,4 @@
-import { Binary, Columns3, Lightbulb, ListTree } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, CircleCheck, Columns3, Lightbulb, ListTree } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -9,7 +9,7 @@ import { GroupIcon, groupVars } from "@/layout/GroupIcon";
 import { LoadError } from "@/layout/LoadError";
 import { useSetPageTitle } from "@/layout/PageTitle";
 import { ProtocolNav } from "@/layout/ProtocolNav";
-import { metaOf } from "@/lessons/catalog";
+import { CATALOG, metaOf } from "@/lessons/catalog";
 import { loadGlossary, type Glossary } from "@/glossary/glossary";
 import { GlossaryProvider, Rich } from "@/glossary/Rich";
 import { loadLesson, type Loaded } from "@/lessons/load";
@@ -20,7 +20,7 @@ import { IrigFrame } from "@/playground/IrigFrame";
 import { PilotDuty } from "@/playground/PilotDuty";
 import { SampleFile } from "@/playground/SampleFile";
 import { SclExplorer } from "@/playground/SclExplorer";
-import { finish } from "@/progress";
+import { finish, useDone } from "@/progress";
 import { Link } from "@/router";
 import { usePersisted } from "@/settings";
 import { ByteInspector, frameSize } from "@/viz/ByteInspector";
@@ -164,10 +164,14 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
             if (next) address.searchParams.set("step", String(next + 1));
             else address.searchParams.delete("step");
             history.replaceState(history.state, "", address);
-            if (next === last) finish(meta.id);
         },
-        [last, meta.id],
+        [last],
     );
+
+    // A lesson is finished once its last step is on screen, however the reader got there
+    useEffect(() => {
+        if (current === last) finish(meta.id);
+    }, [current, last, meta.id]);
 
     // The next frame of the step goes out once the one before has arrived
     useEffect(() => {
@@ -327,6 +331,7 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                         <div className="border-b px-3 py-2">
                             <StepStrip steps={lesson.steps} current={current} onGo={(index) => (setPlaying(false), go(index))} words={words} progress={progress} />
                         </div>
+                        {current === last && <NextLesson id={meta.id} />}
                         <div className="border-b px-3 py-2.5">
                             <StepCaption steps={lesson.steps} current={current} wire={wire} words={words} />
                         </div>
@@ -427,6 +432,47 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                 <CompareLink id={meta.id} />
                 <Related ids={lesson.related ?? []} />
             </aside>
+        </div>
+    );
+}
+
+/** At a lesson's last step: that it is finished, and the way on to the next lesson in the library's order (and back). */
+function NextLesson({ id }: { id: string }) {
+    const { t } = useI18n();
+    const done = useDone();
+    const at = CATALOG.findIndex((meta) => meta.id === id);
+    const [previous, next] = [CATALOG[at - 1], CATALOG[at + 1]];
+    return (
+        <div data-testid="next-lesson" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b bg-gold-soft px-3 py-2.5">
+            <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-gold-foreground">
+                    <CircleCheck className="size-4 shrink-0" aria-hidden="true" />
+                    {t("lesson.finished", { done: done.filter((item) => metaOf(item)).length, total: CATALOG.length })}
+                </p>
+                {next && (
+                    <p className="text-sm">
+                        <span className="font-semibold">{t("lesson.next", { name: next.name })}</span> <span className="text-muted-foreground">· {t(`lesson.${next.id}.summary` as MessageKey)}</span>
+                    </p>
+                )}
+            </div>
+            <div className="flex flex-wrap gap-2">
+                {previous && (
+                    <Button asChild variant="outline" className="h-9 bg-card">
+                        <Link to={`/p/${previous.id}`}>
+                            <ArrowLeft className="rtl:rotate-180" aria-hidden="true" />
+                            {t("lesson.previous", { name: previous.name })}
+                        </Link>
+                    </Button>
+                )}
+                {next && (
+                    <Button asChild className="h-9">
+                        <Link to={`/p/${next.id}`}>
+                            {t("lesson.nextButton")}
+                            <ArrowRight className="rtl:rotate-180" aria-hidden="true" />
+                        </Link>
+                    </Button>
+                )}
+            </div>
         </div>
     );
 }
