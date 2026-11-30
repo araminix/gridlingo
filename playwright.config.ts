@@ -10,7 +10,7 @@ export default defineConfig({
     retries: process.env.CI ? 1 : 0,
     reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
     expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.02, threshold: 0.25, animations: "disabled" } },
-    use: { baseURL: "http://localhost:4173", trace: "retain-on-failure", reducedMotion: "reduce" },
+    use: { baseURL: "http://localhost:4173", trace: "retain-on-failure", reducedMotion: "reduce", serviceWorkers: "block" },
     webServer: {
         command: "pnpm build && pnpm preview --port 4173 --strictPort",
         port: 4173,

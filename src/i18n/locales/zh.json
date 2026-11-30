@@ -3,6 +3,7 @@
     "app.skip": "跳到正文",
     "footer.note": "免费开源。用通俗的语言讲解，一切以标准原文为准。",
     "footer.source": "GitHub 上的源代码和译文",
+    "offline.ready": "可离线使用：全部课程（{{language}}）",
     "search.label": "搜索",
     "search.placeholder": "搜索协议、设备、端口、术语或报文",
     "search.empty": "没有找到结果。",

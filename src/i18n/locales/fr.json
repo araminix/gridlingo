@@ -3,6 +3,7 @@
     "app.skip": "Aller au contenu",
     "footer.note": "Gratuit et open source. Expliqué avec des mots simples ; les normes font foi.",
     "footer.source": "Code source et traductions sur GitHub",
+    "offline.ready": "Prêt hors ligne : toutes les leçons en {{language}}",
     "search.label": "Rechercher",
     "search.placeholder": "Chercher un protocole, un appareil, un port, un terme ou un message",
     "search.empty": "Aucun résultat.",

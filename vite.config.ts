@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vitest/config";
+import { LANGUAGES } from "./src/i18n/languages.ts";
 import { CATALOG } from "./src/lessons/catalog.ts";
 
 const en: Record<string, string> = JSON.parse(readFileSync(new URL("./src/i18n/locales/en.json", import.meta.url), "utf8"));
@@ -69,6 +70,17 @@ function pages(): Plugin {
             index.source = fill(template, home);
             for (const page of others) this.emitFile({ type: "asset", fileName: `${page.path}index.html`, source: fill(template, page) });
             this.emitFile({ type: "asset", fileName: "404.html", source: fill(template, home).replace("<head>", '<head>\n        <meta name="robots" content="noindex" />') });
+            // What the service worker keeps for use with no connection (src/offline.ts): the files every reader needs, and
+            // each language's texts apart (their chunks are named after the language: fa-<hash>.js). English is the
+            // fallback of every language, so it is part of the shell. Pages are not listed: the home page draws them all.
+            const langs: Record<string, string[]> = Object.fromEntries(LANGUAGES.filter(({ code }) => code !== "en").map(({ code }) => [code, []]));
+            const shell = ["favicon.svg", "manifest.webmanifest"];
+            for (const fileName of Object.keys(bundle).sort()) {
+                if (!fileName.startsWith("assets/")) continue;
+                const code = /^assets\/([a-z]{2})-[^/]+\.js$/.exec(fileName)?.[1];
+                (code && langs[code] ? langs[code] : shell).push(fileName);
+            }
+            this.emitFile({ type: "asset", fileName: "offline.json", source: JSON.stringify({ shell, langs }) });
             const urls = [home, ...others].map((page) => `  <url><loc>${SITE}${page.path}</loc></url>`).join("\n");
             this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n` });
         },

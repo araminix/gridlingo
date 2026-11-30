@@ -3,6 +3,7 @@
     "app.skip": "本文へスキップ",
     "footer.note": "無料のオープンソースです。やさしい言葉で書いていますが、最終的な根拠は規格そのものです。",
     "footer.source": "ソースコードと翻訳はGitHubで",
+    "offline.ready": "オフラインで使えます：すべてのレッスン（{{language}}）",
     "search.label": "検索",
     "search.placeholder": "プロトコル、機器、ポート、用語、メッセージを検索",
     "search.empty": "見つかりませんでした。",

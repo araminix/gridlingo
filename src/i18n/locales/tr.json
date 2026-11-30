@@ -3,6 +3,7 @@
     "app.skip": "İçeriğe geç",
     "footer.note": "Ücretsiz ve açık kaynak. Sade bir dille yazıldı; son söz standartlarındır.",
     "footer.source": "Kaynak kod ve çeviriler GitHub'da",
+    "offline.ready": "Çevrimdışı kullanıma hazır: tüm dersler, {{language}}",
     "search.label": "Ara",
     "search.placeholder": "Protokol, cihaz, port, terim veya mesaj arayın",
     "search.empty": "Hiçbir şey bulunamadı.",

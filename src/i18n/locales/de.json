@@ -3,6 +3,7 @@
     "app.skip": "Zum Inhalt springen",
     "footer.note": "Frei und quelloffen. In einfachen Worten erklärt; maßgeblich sind die Normen.",
     "footer.source": "Quellcode und Übersetzungen auf GitHub",
+    "offline.ready": "Offline nutzbar: alle Lektionen auf {{language}}",
     "search.label": "Suche",
     "search.placeholder": "Protokoll, Gerät, Port, Begriff oder Nachricht suchen",
     "search.empty": "Nichts gefunden.",

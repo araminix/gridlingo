@@ -395,6 +395,27 @@ for (const theme of ["light", "dark"] as const)
         }
     });
 
+test.describe("with no connection", () => {
+    // Everywhere else the service worker is blocked, so that each test sees the network (playwright.config.ts)
+    test.use({ serviceWorkers: "allow" });
+    test("the site keeps itself in the browser, and lessons open offline", async ({ page, context }) => {
+        test.setTimeout(120_000);
+        await open(page, "/");
+        await expect(page.getByTestId("offline")).toHaveText("Ready to use offline: every lesson in English", { timeout: 60_000 });
+        await context.setOffline(true);
+        // The browser reports each fetch that finds no network, though the copy kept answers in its place
+        const failedFetch = /Failed to load resource: net::ERR_(FAILED|INTERNET_DISCONNECTED)/;
+        page.on("console", () => (pageErrors = pageErrors.filter((text) => !failedFetch.test(text))));
+        // A lesson never opened, by its own address: the home page's copy draws it
+        await page.goto("/p/dnp3?step=2");
+        await expect(caption(page)).toHaveText(/^Step 2 of/);
+        await page.getByRole("banner").getByRole("link", { name: "Glossary" }).click();
+        await expect(page.getByTestId("terms").locator("dt").first()).toBeVisible();
+        await page.getByRole("link", { name: "Gridlingo" }).click();
+        await expect(page.locator("#main ul a")).toHaveCount(48);
+    });
+});
+
 test("every lesson opens and plays to its last step", async ({ page }) => {
     test.setTimeout(180_000);
     await open(page, "/");

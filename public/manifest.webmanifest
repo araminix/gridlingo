@@ -1,0 +1,11 @@
+{
+    "name": "Gridlingo",
+    "short_name": "Gridlingo",
+    "description": "How energy devices talk: a visual guide to the protocols of power plants, substations, meters and chargers.",
+    "start_url": ".",
+    "scope": ".",
+    "display": "standalone",
+    "background_color": "#f7f6fb",
+    "theme_color": "#6d28d9",
+    "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

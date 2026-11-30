@@ -2,6 +2,8 @@ import { BookA, Columns3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { MessageKey } from "@/i18n/i18n";
 import { useI18n } from "@/i18n/i18n";
+import { LANGUAGES } from "@/i18n/languages";
+import { useOffline } from "@/offline";
 import { Link, usePath } from "@/router";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -91,11 +93,18 @@ function PageLink({ to, label, current, compact, children }: { to: string; label
 }
 
 export function Footer() {
-    const { t } = useI18n();
+    const { t, lang } = useI18n();
+    const offline = useOffline(lang);
     return (
         <footer className="border-t">
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm text-muted-foreground">
                 <p>{t("footer.note")}</p>
+                {offline && (
+                    <p data-testid="offline" className="flex items-center gap-1.5">
+                        <span aria-hidden="true" className="size-2 rounded-full bg-[var(--viz-ok)]" />
+                        {t("offline.ready", { language: LANGUAGES.find((language) => language.code === offline)!.name })}
+                    </p>
+                )}
                 <p>
                     <a href={REPOSITORY} className="font-medium text-foreground underline-offset-4 hover:underline">
                         {t("footer.source")}

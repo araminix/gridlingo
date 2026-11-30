@@ -3,6 +3,7 @@
     "app.skip": "Saltar al contenido",
     "footer.note": "Libre y de código abierto. Escrito en palabras sencillas; la última palabra la tienen las normas.",
     "footer.source": "Código fuente y traducciones en GitHub",
+    "offline.ready": "Listo sin conexión: todas las lecciones en {{language}}",
     "search.label": "Buscar",
     "search.placeholder": "Busca un protocolo, un dispositivo, un puerto, un término o un mensaje",
     "search.empty": "No se encontró nada.",
