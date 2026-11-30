@@ -114,6 +114,21 @@ test("choosing a frame shows its bytes, and the sequence view lists the frames s
     await expect(page.getByRole("tabpanel").getByRole("listitem")).toHaveCount(5);
 });
 
+test("the chosen view is kept for the next lesson", async ({ page }) => {
+    await open(page, "/p/iec-61850-goose");
+    await page.getByRole("tab", { name: "Single-line" }).click();
+    await page.goto("/p/iec-104");
+    await expect(page.getByRole("tab", { name: "Single-line" })).toHaveAttribute("aria-selected", "true");
+    // No single-line diagram here: the site, and the choice is not lost
+    await page.goto("/p/mqtt");
+    await expect(page.getByRole("tab", { name: "Site" })).toHaveAttribute("aria-selected", "true");
+    await page.goto("/p/dnp3");
+    await expect(page.getByRole("tab", { name: "Single-line" })).toHaveAttribute("aria-selected", "true");
+    await page.getByRole("tab", { name: "Sequence" }).click();
+    await page.goto("/p/mqtt");
+    await expect(page.getByRole("tab", { name: "Sequence" })).toHaveAttribute("aria-selected", "true");
+});
+
 test("a beginner finds plain words, and what an abbreviation means", async ({ page }) => {
     await open(page, "/p/iec-104");
     await page.getByRole("button", { name: "RTU", exact: true }).first().click();

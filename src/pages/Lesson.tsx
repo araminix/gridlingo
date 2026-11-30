@@ -120,6 +120,10 @@ function stepInAddress(steps: number) {
 type Level = "technical" | "plain";
 const isLevel = (value: unknown): value is Level => value === "technical" || value === "plain";
 
+/** How the scenario is drawn: the site, the sequence, or (where a lesson has one) the single-line diagram. */
+type View = "site" | "sequence" | "singleLine";
+const isView = (value: unknown): value is View => value === "site" || value === "sequence" || value === "singleLine";
+
 function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     const { t, dir } = useI18n();
     const { lesson } = loaded;
@@ -132,6 +136,9 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
     const [playing, setPlaying] = useState(false);
     const [navOpen, setNavOpen] = useState(false);
     const [level, setLevel] = usePersisted<Level>("gridlingo.level", "technical", isLevel);
+    // The view the reader chose is kept for the next lesson; one without a single-line diagram shows the site instead
+    const [chosenView, setView] = usePersisted<View>("gridlingo.view", "site", isView);
+    const view = chosenView === "singleLine" && !lesson.singleLine ? "site" : chosenView;
     const wide = useWide();
     const reduced = useReducedMotion();
     useSetPageTitle(meta.name, meta.group);
@@ -305,7 +312,7 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                 </header>
 
                 <Card className="gap-0 overflow-hidden py-0" data-testid="stage">
-                    <Tabs defaultValue="site" className="gap-0">
+                    <Tabs value={view} onValueChange={(value) => isView(value) && setView(value)} className="gap-0">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2">
                             <TabsList>
                                 <TabsTrigger value="site">{t("view.site")}</TabsTrigger>
