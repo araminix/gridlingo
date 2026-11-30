@@ -129,6 +129,19 @@ test("the chosen view is kept for the next lesson", async ({ page }) => {
     await expect(page.getByRole("tab", { name: "Sequence" })).toHaveAttribute("aria-selected", "true");
 });
 
+test("a lesson is fetched while the pointer is on its link, before the click", async ({ page, isMobile }) => {
+    test.skip(isMobile, "a phone has no pointer to rest on a link");
+    await open(page, "/");
+    const fetched: string[] = [];
+    page.on("request", (request) => fetched.push(request.url()));
+    await page.getByRole("link", { name: /^DNP3/ }).first().hover();
+    await expect.poll(() => fetched.filter((url) => /assets\/(Lesson|lesson|en)-/.test(url)).length).toBeGreaterThanOrEqual(3);
+    const before = fetched.length;
+    await page.getByRole("link", { name: /^DNP3/ }).first().click();
+    await expect(caption(page)).toHaveText(/^Step 1 of/);
+    expect(fetched.slice(before).filter((url) => url.endsWith(".js"))).toEqual([]);
+});
+
 test("a beginner finds plain words, and what an abbreviation means", async ({ page }) => {
     await open(page, "/p/iec-104");
     await page.getByRole("button", { name: "RTU", exact: true }).first().click();

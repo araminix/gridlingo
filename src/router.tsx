@@ -1,4 +1,5 @@
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
+import { preload } from "@/lessons/preload";
 
 /** The site's address without a trailing slash: "" locally, "/gridlingo" on GitHub Pages. */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -30,13 +31,30 @@ export function navigate(path: string) {
     for (const listener of listeners) listener();
 }
 
-/** A link inside the site: the page changes without a reload; a new tab or window still works. */
-export function Link({ to, onClick, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) {
+/**
+ * A link inside the site: the page changes without a reload; a new tab or window still works. What its page needs is
+ * fetched as soon as the pointer or the focus is on it, or a finger touches it.
+ */
+export function Link({ to, onClick, onPointerEnter, onFocus, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { to: string }) {
     const follow = (event: MouseEvent<HTMLAnchorElement>) => {
         onClick?.(event);
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         navigate(to);
     };
-    return <a {...props} href={hrefOf(to)} onClick={follow} />;
+    return (
+        <a
+            {...props}
+            href={hrefOf(to)}
+            onClick={follow}
+            onPointerEnter={(event) => {
+                onPointerEnter?.(event);
+                preload(to);
+            }}
+            onFocus={(event) => {
+                onFocus?.(event);
+                preload(to);
+            }}
+        />
+    );
 }
