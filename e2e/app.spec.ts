@@ -155,6 +155,19 @@ test("a lesson is fetched while the pointer is on its link, before the click", a
     expect(fetched.slice(before).filter((url) => url.endsWith(".js"))).toEqual([]);
 });
 
+test("a frame's bytes are copied as hex", async ({ page, context, isMobile }) => {
+    test.skip(isMobile, "the clipboard is read back on a desktop");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await open(page, "/p/iec-104?step=2");
+    // A frame told in words has nothing to copy
+    await page.getByRole("button", { name: "Copy hex" }).click();
+    await expect(page.getByTestId("frame").getByText("Copied")).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^68 04 [0-9A-F]{2}( [0-9A-F]{2}){3}$/);
+    await page.goto("/p/iec-104");
+    await expect(page.getByTestId("frame")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Copy hex" })).toHaveCount(0);
+});
+
 test("a beginner finds plain words, and what an abbreviation means", async ({ page }) => {
     await open(page, "/p/iec-104");
     await page.getByRole("button", { name: "RTU", exact: true }).first().click();

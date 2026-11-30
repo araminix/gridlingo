@@ -110,6 +110,8 @@
     "bytes.title": "字节",
     "bytes.hint": "报文在线路上的样子：每两个字符是一个字节，用十六进制书写。颜色和下面的列表说明每一部分的含义。",
     "bytes.legend": "颜色含义",
+    "bytes.copy": "复制十六进制",
+    "bytes.copied": "已复制",
     "role.frame": "帧结构",
     "role.control": "控制",
     "role.type": "类型",

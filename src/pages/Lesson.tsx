@@ -23,7 +23,7 @@ import { SclExplorer } from "@/playground/SclExplorer";
 import { finish, remember, useDone } from "@/progress";
 import { Link } from "@/router";
 import { usePersisted } from "@/settings";
-import { ByteInspector, frameSize } from "@/viz/ByteInspector";
+import { ByteInspector, CopyHex, frameSize } from "@/viz/ByteInspector";
 import { DeviceState } from "@/viz/DeviceState";
 import { FrameList } from "@/viz/FrameList";
 import { NameAnatomy } from "@/viz/NameAnatomy";
@@ -377,7 +377,12 @@ function Workspace({ meta, loaded }: { meta: Meta; loaded: Loaded }) {
                         title={selected.fields?.length && selected.size !== 0 ? `${t("bytes.title")} · ${selected.name}` : selected.name}
                         hint={selected.fields?.length && selected.size !== 0 ? t("bytes.hint") : undefined}
                         testId="frame"
-                        action={frameSize(selected) ? <span className="font-mono text-xs text-muted-foreground">{t("frames.bytes", { count: frameSize(selected) })}</span> : undefined}
+                        action={
+                            <div className="flex flex-wrap items-center gap-2">
+                                {frameSize(selected) > 0 && <span className="font-mono text-xs text-muted-foreground">{t("frames.bytes", { count: frameSize(selected) })}</span>}
+                                <CopyHex key={selected.id} frame={selected} />
+                            </div>
+                        }
                     >
                         <div className="p-3">
                             <ByteInspector key={selected.id} frame={selected} words={words} />

@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { Check, Copy } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import type { Field, FieldRole, Frame } from "@/lessons/types";
 import type { Words } from "@/lessons/words";
 import { useI18n } from "@/i18n/i18n";
@@ -17,6 +19,38 @@ export const sizeOf = (fields: readonly Field[]) => fields.reduce((sum, [hex]) =
 
 /** A frame's size on the wire: as given, when its fields show only part of it, or the bytes of its fields. */
 export const frameSize = (frame: Frame) => frame.size ?? sizeOf(frame.fields ?? []);
+
+/** A frame's bytes as one run of hex pairs ("68 04 07 00 00 00"), as hex editors and packet tools take them; "" when it has none. */
+export const hexOf = (frame: Frame) => (frame.size === 0 ? "" : (frame.fields ?? []).flatMap(([hex]) => (byteCount(hex) ? [hex] : [])).join(" "));
+
+/** Puts a text on the clipboard; false when the browser will not (an old one, or a page not served over HTTPS). */
+async function copy(text: string) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+/** A button that copies the frame's bytes as hex, and says so for a moment; nothing for a frame told in words only. */
+export function CopyHex({ frame }: { frame: Frame }) {
+    const { t } = useI18n();
+    const [copied, setCopied] = useState(false);
+    useEffect(() => {
+        if (!copied) return;
+        const timer = setTimeout(() => setCopied(false), 1600);
+        return () => clearTimeout(timer);
+    }, [copied]);
+    const hex = hexOf(frame);
+    if (!hex) return null;
+    return (
+        <Button variant="outline" size="sm" className="h-7 gap-1.5 px-2 text-xs" onClick={async () => setCopied(await copy(hex))}>
+            {copied ? <Check className="text-[var(--viz-ok)]" aria-hidden="true" /> : <Copy aria-hidden="true" />}
+            <span aria-live="polite">{copied ? t("bytes.copied") : t("bytes.copy")}</span>
+        </Button>
+    );
+}
 
 /**
  * The bytes of a frame, coloured by what they carry, and what each run means. Hovering a run lights its meaning; a tap,

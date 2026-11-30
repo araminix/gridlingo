@@ -110,6 +110,8 @@
     "bytes.title": "바이트",
     "bytes.hint": "전송되는 그대로의 메시지예요: 글자 두 개가 1바이트이고, 16진수로 적혀 있어요. 색상과 아래 목록이 각 부분의 뜻을 알려 줘요.",
     "bytes.legend": "색상의 의미",
+    "bytes.copy": "16진수 복사",
+    "bytes.copied": "복사됨",
     "role.frame": "프레이밍",
     "role.control": "제어",
     "role.type": "유형",

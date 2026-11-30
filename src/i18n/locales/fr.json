@@ -110,6 +110,8 @@
     "bytes.title": "Octets",
     "bytes.hint": "Le message tel qu'il circule : chaque paire de caractères est un octet, écrit en hexadécimal. Les couleurs et la liste ci-dessous disent ce que signifie chaque partie.",
     "bytes.legend": "Ce que signifient les couleurs",
+    "bytes.copy": "Copier l'hexa",
+    "bytes.copied": "Copié",
     "role.frame": "Délimitation",
     "role.control": "Contrôle",
     "role.type": "Type",

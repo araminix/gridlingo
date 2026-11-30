@@ -110,6 +110,8 @@
     "bytes.title": "Baytlar",
     "bytes.hint": "Mesajın yolda göründüğü hâli: her karakter çifti, onaltılık (hex) yazılmış bir bayttır. Renkler ve aşağıdaki liste her parçanın ne anlama geldiğini söyler.",
     "bytes.legend": "Renklerin anlamı",
+    "bytes.copy": "Hex'i kopyala",
+    "bytes.copied": "Kopyalandı",
     "role.frame": "Çerçeveleme",
     "role.control": "Kontrol",
     "role.type": "Tür",

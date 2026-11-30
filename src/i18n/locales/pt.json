@@ -110,6 +110,8 @@
     "bytes.title": "Bytes",
     "bytes.hint": "A mensagem como ela trafega: cada par de caracteres é um byte, escrito em hexadecimal. As cores e a lista abaixo dizem o que cada parte significa.",
     "bytes.legend": "O que as cores significam",
+    "bytes.copy": "Copiar hex",
+    "bytes.copied": "Copiado",
     "role.frame": "Enquadramento",
     "role.control": "Controle",
     "role.type": "Tipo",

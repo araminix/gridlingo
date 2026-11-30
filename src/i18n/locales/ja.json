@@ -110,6 +110,8 @@
     "bytes.title": "バイト",
     "bytes.hint": "伝送路を流れるメッセージそのものです。2文字の組が1バイトで、16進数で書かれています。各部分の意味は、色と下のリストでわかります。",
     "bytes.legend": "色の意味",
+    "bytes.copy": "16進数をコピー",
+    "bytes.copied": "コピーしました",
     "role.frame": "フレーミング",
     "role.control": "制御",
     "role.type": "型",

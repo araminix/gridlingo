@@ -110,6 +110,8 @@
     "bytes.title": "Byte",
     "bytes.hint": "Il messaggio così come viaggia: ogni coppia di caratteri è un byte, scritto in esadecimale. I colori e l'elenco qui sotto dicono cosa significa ogni parte.",
     "bytes.legend": "Cosa indicano i colori",
+    "bytes.copy": "Copia hex",
+    "bytes.copied": "Copiato",
     "role.frame": "Framing",
     "role.control": "Controllo",
     "role.type": "Tipo",

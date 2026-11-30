@@ -8,7 +8,7 @@ import english104 from "@/lessons/iec-104/en.json";
 import type { Lesson, LessonText } from "@/lessons/types";
 import { wordsOf } from "@/lessons/words";
 import { HERO } from "@/pages/Home";
-import { ByteInspector, byteCount, sizeOf } from "./ByteInspector";
+import { ByteInspector, byteCount, hexOf, sizeOf } from "./ByteInspector";
 import { valuesAt } from "./DeviceState";
 import { SequenceDiagram } from "./SequenceDiagram";
 import { stateAt } from "./SingleLine";
@@ -28,6 +28,10 @@ describe("the byte inspector", () => {
         expect(byteCount("6804")).toBe(0);
         expect(byteCount("hello")).toBe(0);
         expect(sizeOf(frame(iec104, "measured").fields!)).toBe(28);
+        // As one run for a hex editor: every byte, nothing else
+        expect(hexOf(frame(iec104, "startdt-act"))).toBe("68 04 07 00 00 00");
+        expect(hexOf(frame(iec104, "measured")).split(" ")).toHaveLength(28);
+        expect(hexOf(frame(iec104, "tcp"))).toBe("");
     });
 
     it("shows each field with its name and meaning, and the colours it uses", async () => {
